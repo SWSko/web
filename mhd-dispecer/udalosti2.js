@@ -36,8 +36,8 @@ const plno=(s,u)=>{const L=new Set(s.voz.filter(v=>v.blokOd&&v.blok===u.id).map(
 U.auto.ret={po:14,p:.7,h:'na zastávkach sa nahromadia ľudia',f:plno};U.nehoda.ret={po:20,p:.6,h:'na zastávkach sa nahromadia ľudia',f:plno};U.kolajnica.ret={po:20,p:.7,h:'na zastávkach sa nahromadia ľudia',f:plno};
 U.kolona.ret={po:18,p:.4,h:'v kolóne môže prísť k nehode',f(s,u){s.vytvor('nehoda',null,{z:u.n});return'Nervózni vodiči narobili ďalšiu nehodu.'}};
 U.vyhybka.ret={po:35,p:.3,h:'hrozí vykoľajenie',f:vykolaj};
-U.zdravie.ret={po:10,p:.8,h:'stav cestujúceho sa zhorší',f(s,u){const v=s.udVoz(u);if(v)s.hodnot(5,v.n+20);return'Stav sa zhoršil a cestujúci sa sťažujú na čakanie.'}};
-U.vytrznost.ret={po:9,p:.6,h:'poškodia vozidlo',f(s,u){const v=s.udVoz(u);if(v){v.ev.stav=Math.max(5,v.ev.stav-30);s.hodnot(5,v.n)}return'Výtržníci rozbili okno, stav vozidla klesol.'}};
+U.zdravie.ret={po:10,p:.8,h:'stav cestujúceho sa zhorší',f(s,u){const v=s.udVoz(u);if(v)s.hodnot(5,v.n+20,'udal',v.li);return'Stav sa zhoršil a cestujúci sa sťažujú na čakanie.'}};
+U.vytrznost.ret={po:9,p:.6,h:'poškodia vozidlo',f(s,u){const v=s.udVoz(u);if(v){v.ev.stav=Math.max(5,v.ev.stav-30);s.hodnot(5,v.n,'udal',v.li)}return'Výtržníci rozbili okno, stav vozidla klesol.'}};
 U.porucha.ret={po:16,p:.5,h:'cestujúci vo vozidlách za ním stratia trpezlivosť',f(s,u){const w=s.voz.find(v=>v.blok===-u.v||v.blok===u.id);if(!w)return null;s.vytvor('vytrznost',w,{z:u.n});return'V čakajúcom vozidle sa ľudia pohádali.'}};
 // následky udalostí, ktoré nikto nerieši
 P.retaz=function(){for(const u of this.ud.slice()){const r=U[u.k].ret;if(!r||u.ret||u.stav!=='nova'&&u.stav!=='nechana'||this.now-u.t0<r.po*60)continue;u.ret=1;if(this.rng()>r.p*[.6,1,1.2][this.o.obt])continue;const t=r.f(this,u);if(t){u.zhor=t;if(u.stav==='nechana'){u.stav='nova';this.novaUd=u}this.zapis(u.n+' ('+u.miesto+'): '+t,'zle',{ud:u.id})}}};
