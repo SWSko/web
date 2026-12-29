@@ -1,0 +1,28 @@
+{
+ "name": "Dispečer bratislavskej MHD",
+ "short_name": "Dispečer",
+ "lang": "sk",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#221e26",
+ "theme_color": "#b3121d",
+ "icons": [
+  {
+   "src": "ikona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikona-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "ikona-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
