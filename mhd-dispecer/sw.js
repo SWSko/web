@@ -1,5 +1,5 @@
 // Hra bez internetu: najprv sieť (vždy najnovšia verzia), bez signálu uložená kópia.
-const K='mhdd-1',S=['./','index.html','manifest.webmanifest','ikona-192.png','ikona-512.png',...['data','siet','vozy','sim','udalosti','udalosti2','nahrada','cestujuci','prevadzka','kresby','mapa','editor','ui','panel','doplnky'].map(x=>x+'.js')];
+const K='mhdd-3',S=['./','index.html','manifest.webmanifest','ikona-192.png','ikona-512.png',...['data','siet','vozy','sim','udalosti','udalosti2','nahrada','cestujuci','prevadzka','mesto','odklon','kresby','mapa','editor','ui','panel','rozsir','spolu','doplnky'].map(x=>x+'.js')];
 self.addEventListener('install',e=>e.waitUntil(caches.open(K).then(c=>c.addAll(S.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mhdd-')&&x!==K).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const uloz=(q,o)=>{if(o.ok||o.type==='opaque'){const k=o.clone();caches.open(K).then(c=>c.put(q,k))}return o};

@@ -15,14 +15,14 @@ constructor(o){this.o=o;this.rs=(o.seed||1)>>>0;this.nastavRng();
  this.dopytInit();this.pridel();
  const n=this.por.length;this.zdroje={dispecer:{n:'Dispečerské auto',k:n>200?3:2,v:[]},odtah:{n:'Odťahové vozidlo',k:n>200?3:2,v:[]},trolej:{n:'Čata trolejového vedenia',k:n>150?2:1,v:[]},kolaj:{n:'Čata koľajového zvršku',k:1,v:[]}};if(o.caty)for(const k in o.caty)this.zdroje[k].k+=o.caty[k];
  for(const p of this.por)this.zarad(p);if(this.zam.size)this.odsun();
- this.zapis('Zmena sa začala. Na linkách je '+this.por.length+' poradí.','info')}
+ this.zapis('Zmena sa začala. Na linkách je '+this.por.length+' poradí.','info');if(this.mestoInit)this.mestoInit()}
 zapis(txt,typ,x){this.log.push({t:this.now,txt,typ:typ||'info',...x});if(this.log.length>1500)this.log.shift()}
 // ---------- dopyt
 dopytInit(){this.dem=this.linky.map(l=>{const M=new Map();if(!this.akt[l.i])return M;for(const[k,v]of l.pary){const i=k/S.NS|0,j=k%S.NS;let n=M.get(i);if(!n)M.set(i,n={js:[],x:[],w:[],last:0,srv:0});n.js.push(j);n.x.push(v);n.w.push(0)}for(const n of M.values()){n.last=n.srv=this.now-150-this.rng()*200}return M});
  this.frek=this.linky.map(()=>new Array(32).fill(0));for(const p of this.por)for(const t of p.t)this.frek[p.li][min(31,t.s/3600|0)]++}
 iv(li){const X=this.linky[li];if(X.nahr){let c=0;for(const v of this.voz)if(v.li===li&&v.st!=='koniec')c++;return X.nahr.T/max(1,c)}const h=min(31,this.now/3600|0),f=this.frek[li];return 7200/max(1,(f[h]+(f[h-1]||0))/(f[h-1]?2:1))}
 dopln(li,st,n){const l=this.linky[li],dt=this.now-n.last;if(dt<=0)return;n.last=this.now;const f=this.fPoc<.9?1.08:1;for(let k=0;k<n.js.length;k++)n.w[k]+=S.intenzita(l,n.x[k],this.now,this.o.den)*S.smerny(st,n.js[k],this.now)*dt*f*(n.b||1)}
-caka(li,st){const n=this.dem[li].get(st);if(!n)return 0;this.dopln(li,st,n);return n.w.reduce((a,b)=>a+b,0)}
+caka(li,st){const n=this.dem[li].get(st);if(!n)return 0;const l=this.linky[li],dt=max(0,this.now-n.last),f=this.fPoc<.9?1.08:1;return n.w.reduce((a,b,k)=>a+b+S.intenzita(l,n.x[k],this.now,this.o.den)*S.smerny(st,n.js[k],this.now)*dt*f*(n.b||1),0)}
 nastavPoc(p){this.pocasie=p;this.fPoc={jasno:1,dazd:.95,sneh:.84,vietor:1,teplo:.97}[p]}
 hodnot(sk,n,d,li,v){if(n<=0)return;if(d)this.strata(d,li,(100-sk)*n,v);const kb=this.now/600|0;let B=(this.strB=this.strB||[]).at(-1);if(!B||B.k!==kb){B={k:kb,n:0,d:{}};this.strB.push(B);if(this.strB.length>4)this.strB.shift()}B.n+=n;this.sW+=sk*n;this.sN+=n;const w=n/(n+(this.o.rozsah?4500:2200));this.spokoj+=(sk-this.spokoj)*w}
 nastavRng(){this.rng=()=>{const s=this.rs=this.rs+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -47,7 +47,7 @@ pocitaj(v,n){const c=v.p.t[v.ti];if(this.linky[v.li].pool&&c&&c.x!==undefined)n=
 kZaciatku(v){const t=v.p.t[v.ti];v.plan=this.plan(t);const q=v.plan.stops;v.s=q[0].s;v.k=0;v.si=0;v.v=0;v.obch=false;const cak=t.s-this.now;v.st=cak>900?'mimo':'konecna';v.until=v.st==='mimo'?t.s-120:t.s;this.uk(v);this.poz(v);v.zac=0}
 uk(v){const c=v.plan.cum;let k=min(v.k,v.plan.path.length-1);if(c[k]>v.s)k=0;while(k<v.plan.path.length-1&&c[k+1]<=v.s)k++;v.k=k}
 poz(v){const p=S.bod(v.plan.path[v.k],v.s-v.plan.cum[v.k]);v.x=p[0];v.y=p[1];v.a=p[2]}
-rych(v,a){const q=v.plan.stops,A=q[a],B=q[a+1],m=v.ev.T.m;if(!B)return;const d=B.s-A.s;let vn;if(B.volna)vn=TV[m];else{const T=max(15,B.t-A.t);vn=d/max(6,T-min(24,max(7,.26*T)))}v.vn=max(1.6,min(MV[m],vn))*(.93+this.rng()*.17)}
+rych(v,a){const q=v.plan.stops,A=q[a],B=q[a+1],m=v.ev.T.m;if(!B)return;const d=B.s-A.s;let vn;if(B.volna)vn=TV[m];else{const T=max(15,B.t-A.t);vn=d/max(6,T-min(24,max(7,.26*T)))}v.vn=max(1.6,min(MV[m],vn))*(.93+this.rng()*.17)*(this.tempo?this.tempo(v):1)*(v.setri>this.now?.85:1)}
 // ---------- spokojnosť: priemer celej zmeny a vplyv rozhodnutí, rovnaké číslo počas hry aj vo výsledku
 strata(d,li,x,v){if(!(x>0))return;if(v&&v.zd){let b=null;for(const k in v.zd)if(!b||v.zd[k]>v.zd[b])b=k;if(b&&v.zd[b]>=120){const U=this.strU=this.strU||{};U[b]=(U[b]||0)+x}}const k=li??-1,o=(this.str=this.str||{}),q=o[d]=o[d]||{};q[k]=(q[k]||0)+x;const kb=this.now/600|0;let B=(this.strB=this.strB||[]).at(-1);if(!B||B.k!==kb){B={k:kb,n:0,d:{}};this.strB.push(B);if(this.strB.length>4)this.strB.shift()}const e=d+'|'+k;B.d[e]=(B.d[e]||0)+x}
 spokojnost(){return max(0,min(100,(this.sW+4e4)/(this.sN+400)+(this.bon||0)))}
@@ -107,7 +107,7 @@ vozKrok(v){const T=v.ev.T,m=T.m;v.ev.h+=1/3600;v.blok&&v.blokOd||(v.blokOd=0);
  if(c>0&&c<c0*.8&&zv>c)this.zdrz(v,'prejazd krokom',1-c/c0);const kr=min(c,zv);v.v=kr;if(kr<.05){if(!v.blokOd)v.blokOd=this.now;if(duv)v.blok=duv}else{v.blokOd=0;v.blok=0}
  v.s+=kr;while(v.k<P.length-1&&cum[v.k+1]<=v.s)v.k++;v.ev.km=(v.ev.km||0)+kr/1000;const b=v.plan.stops[v.si];if(v.s>=b.s){v.s=b.s;this.uk(v);this.poz(v);this.prichod(v);return}
  this.poz(v);if(!v.presun){const now=this.now;if(now%30===0)v.mesk=max(v.mesk,dl)}
- const pol=this.linky[v.li].pol;if((pol.obch||pol.skrat)&&!v.presun&&(this.now+v.id)%6===0){const r=this.preSebou(v,this.zam.size?9000:2500);if(r!=null){let ok=false;if(pol.skrat&&this.zam.size)this.delena(this.linky[v.li]);if(pol.obch&&(v.skus||0)<this.now)ok=this.obchadzka(v,true)===true;if(!ok&&pol.skrat&&(v.skus||0)<this.now)ok=this.skrat(v,true)===true;if(!ok&&(v.skus||0)<this.now)v.skus=this.now+45}}}
+ const pol=this.linky[v.li].pol;if((pol.obch||pol.skrat||pol.odklon!=null)&&!v.presun&&(this.now+v.id)%6===0){const r=this.preSebou(v,this.zam.size||pol.odklon!=null||pol.kde!=null?9000:2500);if(r!=null){let ok=false;if(pol.skrat&&this.zam.size)this.delena(this.linky[v.li]);if(pol.obch&&(v.skus||0)<this.now)ok=this.obchadzka(v,true)===true;if(pol.odklon!=null&&!v.odkl&&(v.skus||0)<this.now){const x=this.odklon(v,pol.odklon,true);ok=x===true||x==='Ešte nie je pri odbočke';if(!ok&&r-v.s<2500)ok=this.skrat(v,true)===true||this.obchadzka(v,true)===true}if(!ok&&pol.skrat&&(v.skus||0)<this.now){const T=pol.kde!=null&&v.plan.stops.slice(v.si).some(s=>s.st===pol.kde)?this.otocky(v,9).find(o=>o.st===pol.kde):null;ok=T?this.skrat(v,true,T)===true:pol.kde!=null&&r-v.s>2500?false:this.skrat(v,true)===true}if(!ok&&(v.skus||0)<this.now)v.skus=this.now+45}}}
 // prvá blokovaná poloha na pláne do vzdialenosti
 preSebou(v,dal){const c=v.plan.cum,P=v.plan.path,m=v.ev.T.m;for(let k=v.k;k<P.length&&c[k]-v.s<dal;k++){const o=this.naUseku(P[k],m);if(o&&o.v===0&&(k>v.k||c[k]+o.off>v.s-2))return c[k]+o.off}return null}
 // ---------- zásahy
@@ -154,7 +154,7 @@ ziva(li){const s=li==null?this.sucet:this.linky[li].st;let d=s.dep,b=0;for(const
 obZiva(){let p=this.sucet.plan;for(const v of this.voz)if(v.plan&&!v.presun&&v.st!=='mimo'&&v.st!=='konecna'&&v.st!=='koniec')p-=v.plan.stops.slice(v.si).filter(x=>x.t>this.now-60).length;return p>0?min(100,this.sucet.sluz/p*100):100}
 zaver(){const z=this.ziva();for(const l of this.linky)if(l.pool)for(const t of l.pool)for(const h of[0,1]){if(t['h'+h]||t.s<this.t0||t.s>this.t1-240)continue;const n=this.pocCast(t,h)*this.vahaN(l.i);l.st.plan+=n;this.sucet.plan+=n;if(!h)l.st.nezr=(l.st.nezr||0)+1}this.sucet.dep+=z.po;for(const v of this.voz)if(v.plan&&!v.presun&&v.st!=='mimo'&&v.st!=='konecna'&&v.st!=='koniec'){const n=v.plan.stops.slice(v.si).filter(x=>x.t>this.now-60).length;this.sucet.plan-=n;this.linky[v.li].st.plan-=n}
 for(const p of this.por){if(p.docas)continue;const v=this.voz.find(v=>v.p===p&&v.st!=='koniec');p.t.forEach((t,i)=>{if(t.poc||t.odj||t.s<this.t0||t.s>this.t1-240)return;if(!v||v.ti<i||v.ti===i&&v.presun){const n=this.vz[t.z].st.length*this.vahaN(p.li),l=this.linky[p.li].st;l.plan+=n;this.sucet.plan+=n;l.nezr=(l.nezr||0)+1}})}for(const v of this.voz)if(v.plan&&!v.presun&&v.st!=='konecna'&&v.st!=='mimo'&&v.st!=='koniec'&&v.blokOd&&this.now-v.blokOd>300)this.sucet.zas++}
-vysledok(){const s=this.sucet;const toc=s.dep?s.ok/s.dep*100:0,sp=this.spokojnost(),ob=s.plan?min(100,s.sluz/s.plan*100):0;const body=Math.round(toc*.35+sp*.3+max(0,100-(100-ob)*1.6)*.35);return{toc,sp,ob,pax:s.pax,lost:s.lost,body,zn:body>=92?'Výborne':body>=84?'Chválitebne':body>=74?'Dobre':body>=62?'Dostatočne':'Nedostatočne',hv:body>=92?5:body>=84?4:body>=74?3:body>=62?2:1}}
+vysledok(){const s=this.sucet;const toc=s.dep?s.ok/s.dep*100:0,sp=this.spokojnost(),ob=s.plan?min(100,s.sluz/s.plan*100):0;const pen=this.pokutaR?this.pokutaR():0,body=max(0,Math.round(toc*.35+sp*.3+max(0,100-(100-ob)*1.6)*.35)-pen);return{pen,toc,sp,ob,pax:s.pax,lost:s.lost,body,zn:body>=92?'Výborne':body>=84?'Chválitebne':body>=74?'Dobre':body>=62?'Dostatočne':'Nedostatočne',hv:body>=92?5:body>=84?4:body>=74?3:body>=62?2:1}}
 }
 const hm=t=>{t=Math.floor(t/60);return((t/60|0)%24)+':'+String(t%60).padStart(2,'0')};
 G.hm=hm;G.Sim=Sim;
