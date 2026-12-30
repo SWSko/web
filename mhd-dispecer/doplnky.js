@@ -89,8 +89,8 @@ const NAV=[
 ['Spusti čas','Hore stlač 30×. Vozidlá sa pohnú podľa cestovného poriadku.',o=>!o.pauza],
 ['Klikni na vozidlo','Farebné štítky na mape sú vozidlá. Otvor ktorékoľvek z nich.',o=>o.detail&&o.detail.t==='v'],
 ['Ozvi sa vodičovi','V paneli stlač „Ako to vyzerá?“. Rozhovor pri poruche spresní odhad.',o=>o.rec],
-['Vyrieš udalosť','Na trati stojí auto. V karte Udalosti si vyber, koho pošleš.',o=>o.s.ud.some(u=>u.riesi)||o.s.ud.every(u=>u.stav!=='nova'),()=>{const s=X();if(!s.ud.some(u=>u.stav==='nova'))s.vytvor('auto');A.karta({dataset:{v:'ud'},closest:()=>null})}],
-['Pošli náhradné autobusy','V karte Linky stlač pri linke Nahradiť. Vyberieš úsek a trasu, uvidíš, kedy autobusy prídu, a potvrdíš.',o=>o.detail&&o.detail.t==='n'||o.s.linky.some(l=>l.nahr),()=>A.karta({dataset:{v:'li'},closest:()=>null})],
+['Vyrieš udalosť','Na trati stojí auto. V karte Na rade si vyber, koho pošleš.',o=>o.s.ud.some(u=>u.riesi)||o.s.ud.every(u=>u.stav!=='nova'),()=>{const s=X();if(!s.ud.some(u=>u.stav==='nova'))s.vytvor('auto');A.karta({dataset:{v:'ud'},closest:()=>null})}],
+['Pošli náhradné autobusy','V karte Sieť otvor linku a stlač Nahradiť autobusmi. Vyberieš úsek a trasu, uvidíš, kedy autobusy prídu, a potvrdíš.',o=>o.detail&&o.detail.t==='n'||o.s.linky.some(l=>l.nahr),()=>A.karta({dataset:{v:'li'},closest:()=>null})],
 ['To je všetko','Udrž presnosť, spokojnosť a obslúžené zastávky. Keď nemáš čím pomôcť, udalosť aj správu môžeš odmietnuť. Keď nevieš ako ďalej, otvor detail linky alebo vozidla.',null]];
 let nk=null;UI.navod=()=>{nk=0;navKr()};const navKr=()=>{const e=$('nav');if(nk==null||!X()){e.hidden=true;document.body.dataset.nav='';return}const n=NAV[nk];document.body.dataset.nav=nk;e.hidden=false;e.innerHTML=`<b>${nk+1}/${NAV.length} ${n[0]}</b><p>${n[1]}</p><div class="rad">${n[2]?'<button data-a="nav-x">Preskočiť návod</button>':'<button class="hl" data-a="nav-x">Hrať</button>'}</div>`};
 A['nav-x']=()=>{nk=null;LS.set('navod',1);navKr()};A.navod=()=>{UI.start({smena:'kratka',rozsah:0,obt:0,poc:'jasno',mod:'volna',siet:'real',navod:1})};
