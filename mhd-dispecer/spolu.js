@@ -9,7 +9,7 @@ const odtl=G.odtlacokStavu=s=>[s.now,s.rs,s.voz.length,s.uid,Math.round(s.sucet.
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id),UI=window.UI,{es,A,LS}=UI,X=()=>UI.st().s;UI.sp=null;UI.moje=null;
 // príkazy, ktoré menia zmenu a musia prebehnúť na oboch stranách v tom istom čase
-const MENI=new Set('smer spr spr-nie pom ries vyl obch-ud skrat-ud nasad nasad-v vzdaj vzdaj-v podrz pol vyrovnaj zrusnahr radio dobehni drz expres obch rada stiahni skrat vymen n-kon n-ok odvolaj nahr-v nechaj vratud pos1 pos-li uvolni prip oznam ozn-ud prest stried prio hov vlak kal-pos pred-pos pred-int vyp-1 vyp-v prud mim sem presna ohnie'.split(' '));
+const MENI=new Set('smer spr spr-nie pom ries vyl obch-ud skrat-ud nasad nasad-v vzdaj vzdaj-v podrz pol vyrovnaj zrusnahr radio dobehni drz expres obch rada stiahni skrat vymen n-kon n-ok odvolaj nahr-v nechaj vratud pos1 pos-li uvolni prip oznam ozn-ud prest stried prio hov vlak kal-pos pred-pos pred-int vyp-1 vyp-v prud mim sem presna ohnie prv bat zh-zrus zh-ok zd-ok'.split(' '));
 let pc=null,dc=null,ok=null,Q=[],cast=[],acc=0,hh=0,okno=false,rola=LS.get('rola','el'),cakam=false;
 const posli=o=>{if(dc&&dc.readyState==='open')dc.send(JSON.stringify(o))};
 const gz=async t=>new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()),un=async b=>new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
