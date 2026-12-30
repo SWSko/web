@@ -7,10 +7,13 @@ P.mestoInit=function(){if(this.roz)return;const h=(this.t1-this.t0)/3600;this.ro
 // ---------- rozpočet zmeny: zásahy niečo stoja, prekročenie uberá body
 const CE=G.CENY={dispecer:30,odtah:120,trolej:240,kolaj:240,smer:90,okruh:160,autobus:220,nahrada:60,vod:90,nad:60};
 P.plat=function(k,n){if(!this.roz)return;const x=CE[k]*(n??1);this.roz.min+=x;this.roz.m[k]=(this.roz.m[k]||0)+x};
-P.cenaVolby=function(u,o){return(o.c?CE[o.c]:0)+(o.vod?CE.vod*(u.v0?u.v0.length:1):0)+(o.k==='nad'||o.k==='ins'?CE.nad*(u.v0?u.v0.length:1):0)};
+// zásah na cudzom majetku podnik neplatí, aj keď naň čaká
+const CUDZ={'auto.odtah':'majiteľ auta','nehoda.policia':'vinník nehody','voda.vod':'vodárne','kamion.odt':'majiteľ kamiónu','cisterna.chem':'majiteľ cisterny'};
+P.platiIny=function(u,o){return CUDZ[(o.kand||u.k)+'.'+(o.o0||o.k)]||''};
+P.cenaVolby=function(u,o){return(o.c&&!this.platiIny(u,o)?CE[o.c]:0)+(o.vod?CE.vod*(u.v0?u.v0.length:1):0)+(o.k==='nad'||o.k==='ins'?CE.nad*(u.v0?u.v0.length:1):0)};
 P.pokutaR=function(){const r=this.roz;return r&&r.min>r.lim?min(10,Math.ceil((r.min/r.lim-1)*10)):0};
 const obal=(m,f)=>{const p=P[m];P[m]=function(...a){return f.call(this,p,a)}};
-obal('vyjazd',function(p,a){this.plat(a[0]);return p.apply(this,a)});
+obal('vyjazd',function(p,a){const u=a[1],r=u&&u.riesi;if(!(r&&this.platiIny(u,r.v)))this.plat(a[0]);return p.apply(this,a)});
 obal('ries',function(p,a){const r=p.apply(this,a);if(r===true){const u=a[0],o=u.riesi.v,n=u.v0?u.v0.length:1;if(o.vod)this.plat('vod',n);if(o.k==='nad'||o.k==='ins')this.plat('nad',n)}return r});
 obal('posila',function(p,a){const r=p.apply(this,a);this.plat((a[3]||2)>1?'okruh':'smer');return r});
 obal('nahradna',function(p,a){const r=p.apply(this,a);if(typeof r!=='string')this.plat('autobus',a[3].length);return r});
