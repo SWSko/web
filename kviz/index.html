@@ -6,17 +6,17 @@
 <title>Gaučový kvíz</title>
 <meta name="theme-color" content="#1d1a3a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23fff'/><text x='16' y='24' font-size='22' font-weight='800' text-anchor='middle' font-family='sans-serif' fill='%2317131f'>?</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
-<link rel="stylesheet" href="tv.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND@400..800,100&display=swap">
+<link rel="stylesheet" href="tv.css?v=4">
 </head>
 <body>
-<div id="lin"><i></i></div>
-<div id="hra"><header><b id="info"></b><div id="kroky"></div><span id="cas"></span></header><main id="plocha"></main><footer><div id="hraci"></div></footer></div>
-<nav id="menu"><button id="koniec" hidden>Ukončiť hru</button><button id="zvuk"></button><button id="cela">Celá obrazovka</button></nav>
-<dialog id="vyber"><h2>Témy otázok</h2><div class="vol" id="vkat"></div><h2>Hry</h2><div class="vol" id="vhry"></div><button class="hl" id="zavri">Hotovo</button></dialog>
+<div id="hra"><header><b id="info"></b><div id="kroky"></div><span id="cas"></span></header><main id="plocha"></main><footer><div id="hraci"></div></footer><div id="stop" role="status" hidden></div></div>
+<nav id="menu"><button id="koniec" hidden>Ukončiť hru</button><button id="zvuk"></button><button id="spojb">Spojenie</button><button id="cela">Celá obrazovka</button></nav>
+<dialog id="vyber" aria-label="Témy a hry"><div id="vsk"></div><div id="vtem"></div><div class="dl"><button class="vb" data-v2="ano">Zapnúť všetky</button><button class="vb" data-v2="nie">Vypnúť všetky</button><button class="hl" id="zavri">Hotovo</button></div></dialog>
+<dialog id="spoj" aria-label="Spojenie"><h2>Kto je pripojený</h2><ul id="spt"></ul><h2>Čo sa dialo so spojením</h2><ul id="spz"></ul><div class="dl"><p>Mobily aj notebook majte na tej istej Wi-Fi a mobily nezhasínajte.</p><button class="hl" id="spz2">Zavrieť</button></div></dialog>
 <div id="mob"><p>Toto je obrazovka pre televízor. Otvor ju na notebooku.</p><a href="hrac.html">Chcem hrať na mobile</a></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=" crossorigin="anonymous"></script>
-<script src="spolocne.js?v=3"></script><script src="fotky.js?v=3"></script><script src="otazky.js?v=3"></script><script src="ulohy.js?v=3"></script><script src="obrazky.js?v=3"></script><script src="tv-hry.js?v=3"></script><script src="tv.js?v=3"></script>
+<script src="spolocne.js?v=4"></script><script src="fotky.js?v=4"></script><script src="otazky.js?v=4"></script><script src="otazky2.js?v=4"></script><script src="ulohy.js?v=4"></script><script src="obrazky.js?v=4"></script><script src="tv-hry.js?v=4"></script><script src="tv.js?v=4"></script>
 </body>
 </html>

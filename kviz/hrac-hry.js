@@ -1,8 +1,9 @@
 // Ovládanie jednotlivých kôl na mobile. Každá funkcia nakreslí hru do prvku e a vráti {stav(d, hotovo)}, ktoré sa volá pri každej správe z televízora.
 window.HRAC=(()=>{'use strict';
-const{es,DX,DY,bludSvg}=SP,R=n=>Math.floor(Math.random()*n),nic={stav(){}};
-const vyber=(e,m,cls,d,A)=>{e.innerHTML=`<div class="mo ${cls}">${m.map((x,i)=>`<button class="m"><b>${'ABCDEF'[i]}</b><span>${es(x)}</span></button>`).join('')}</div><div class="pod"></div>`;
- const B=[...e.querySelectorAll('.m')],o={stav(d){B.forEach((b,i)=>{b.disabled=d.moj!==null;b.classList.toggle('moja',d.moj===i)});e.querySelector('.pod').textContent=d.moj===null?'Ťukni na odpoveď':'Odpoveď odoslaná'}};
+const{es}=SP,R=n=>Math.floor(Math.random()*n),nic={stav(){}};
+const vyber=(e,m,cls,d,A)=>{e.innerHTML=`<div class="mo ${cls}">${m.map((x,i)=>`<button class="m"><b>${'ABCDEF'[i]}</b><span>${es(x)}</span></button>`).join('')}</div>${d.pol===undefined?'':'<button class="pol">50 na 50</button>'}<div class="pod"></div>`;
+ const P=e.querySelector('.pol');if(P)P.onclick=()=>{P.disabled=true;A.posli({pol:1})};
+ const B=[...e.querySelectorAll('.m')],o={stav(d){B.forEach((b,i)=>{const x=!!d.skry&&d.skry.includes(i);b.disabled=d.moj!==null||x;b.classList.toggle('prec',x);b.classList.toggle('moja',d.moj===i)});e.querySelector('.pod').textContent=d.moj===null?'Ťukni na odpoveď':'Odpoveď odoslaná';if(P){P.hidden=!d.pol||d.moj!==null;P.disabled=false}}};
  // odpoveď je potvrdená až vtedy, keď ju televízor vráti v stave
  B.forEach((b,i)=>b.onclick=()=>A.posli({i}));o.stav(d);return o};
 const klavesy=(ok)=>[1,2,3,4,5,6,7,8,9].map(x=>`<button data-k="${x}">${x}</button>`).join('')+`<button data-k="x" aria-label="Zmazať číslicu">⌫</button><button data-k="0">0</button><button data-k="ok" class="ok">${ok}</button>`;
@@ -15,16 +16,6 @@ odhad(e,d,A){let v='';const o={stav(d,hot){if(hot)hotove(e,`Tvoj tip: ${d.moj} $
 zorad(e,d,A){let p=[];const o={stav(d,hot){if(hot)hotove(e,'Poradie odoslané',d.moj.map(i=>d.m[i]).join(', '))}};if(d.moj){o.stav(d,true);return o}
  const k=()=>{e.innerHTML=`<div class="zad">${es(d.t)}</div><div class="mo">${d.m.map((x,i)=>{const n=p.indexOf(i);return`<button class="m ${n<0?'':'moja'}" data-i="${i}" ${n<0?'':'style="background:var(--ok)"'}><b>${n<0?'':n+1}</b><span>${es(x)}</span></button>`}).join('')}</div><button class="hl" style="margin-top:12px" ${p.length<4?'disabled':''}>Odoslať</button>`;
   e.querySelectorAll('.m').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,n=p.indexOf(i);if(n<0)p.push(i);else p.splice(n,1);if(p.length===3)p.push([0,1,2,3].find(x=>!p.includes(x)));k()});e.querySelector('.hl').onclick=()=>A.posli({p},1)};k();return o},
-bludisko(e,d,A){const{b,n}=d;let p=d.moj,bezi=0;const o={stav(d,hot){if(hot){clearInterval(bezi);hotove(e,'V cieli!')}}};if(d.ciel){o.stav(d,true);return o}
- const f=A.farba(),sip=['M12 5v14M5 12l7-7 7 7','M5 12h14M12 5l7 7-7 7','M12 5v14M5 12l7 7 7-7','M5 12h14M12 5l-7 7 7 7'];
- e.innerHTML=`<div class="blu">${bludSvg(b,n,`<circle r=".32" fill="${f}"/>`)}<div class="sip">${[0,3,2,1].map(s=>`<button data-s="${s}" aria-label="${['Hore','Vpravo','Dole','Vľavo'][s]}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${sip[s]}"/></svg></button>`).join('')}</div></div>`;
- const c=e.querySelector('circle'),k=()=>c.style.transform=`translate(${p%n+.5}px,${(p/n|0)+.5}px)`;k();
- // beží rovno, kým nenarazí na stenu alebo odbočku
- const chod=s=>{clearInterval(bezi);const krok=()=>{if(!(b[p]&1<<s)){clearInterval(bezi);return}p+=DX[s]+DY[s]*n;k();const ciel=p===n*n-1;A.posli({p},1);if(ciel||[1,3].some(x=>b[p]&1<<(s+x)%4))clearInterval(bezi)};krok();bezi=setInterval(krok,75)};
- let x0=null,y0;const z=e.querySelector('.blu');z.onpointerdown=v=>{if(v.target.closest('button'))return;x0=v.clientX;y0=v.clientY;z.setPointerCapture(v.pointerId)};
- z.onpointermove=v=>{if(x0===null)return;const x=v.clientX-x0,y=v.clientY-y0;if(Math.max(Math.abs(x),Math.abs(y))<22)return;const s=Math.abs(x)>Math.abs(y)?x>0?1:3:y>0?2:0;x0=v.clientX;y0=v.clientY;if(s!==z.s||!z.b||Date.now()-z.b>160){z.s=s;z.b=Date.now();chod(s)}};z.onpointerup=z.onpointercancel=()=>{x0=null;z.b=0};
- e.querySelectorAll('.sip button').forEach(t=>t.onpointerdown=()=>chod(+t.dataset.s));e.querySelectorAll('.sip button').forEach(t=>t.onclick=v=>{if(!v.detail)chod(+t.dataset.s)});
- const kl=v=>{const s=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(v.key);if(s>=0){v.preventDefault();chod(s)}};addEventListener('keydown',kl);o.koniec=()=>{clearInterval(bezi);removeEventListener('keydown',kl)};return o},
 pexeso(e,d,A){const m=new Set(d.moj);let o1=-1,o2=-1,ca=0;const o={stav(d,hot){if(hot)hotove(e,'Všetky dvojice!')},koniec(){clearTimeout(ca)}};if(m.size===16){o.stav(d,true);return o}
  e.innerHTML=`<div class="pex">${d.k.map((_,i)=>`<button data-i="${i}" aria-label="Karta ${i+1}"></button>`).join('')}</div>`;const B=[...e.querySelectorAll('button')],k=()=>B.forEach((b,i)=>{const v=m.has(i)||i===o1||i===o2;b.textContent=v?d.k[i]:'';b.className=m.has(i)?'n':v?'o':''});k();
  const zavri=()=>{clearTimeout(ca);o1=o2=-1;k()};

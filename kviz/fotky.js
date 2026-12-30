@@ -480,6 +480,24 @@ window.FOTKY={
 "CC BY-SA 4.0",
 0.67
 ],
+"en:Adele": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Adele_2016.jpg/960px-Adele_2016.jpg",
+"Marc E.",
+"CC BY 2.0",
+0.75
+],
+"en:Alan Rickman": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Alan_Rickman_after_Seminar_%283%29.jpg/960px-Alan_Rickman_after_Seminar_%283%29.jpg",
+"Marie-Lan Nguyen",
+"CC BY 2.0",
+0.67
+],
+"en:Alexey Pajitnov": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Alexey_Pajitnov_GDC_2024_%28cropped%29.jpg/960px-Alexey_Pajitnov_GDC_2024_%28cropped%29.jpg",
+"Official GDC",
+"CC BY 2.0",
+0.75
+],
 "en:Amazon River": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Amazon_River_ESA387332.jpg/960px-Amazon_River_ESA387332.jpg",
 "European Space Agency",
@@ -492,17 +510,77 @@ window.FOTKY={
 "CC BY-SA 3.0",
 1.49
 ],
+"en:Anastasiya Kuzmina": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Kuzmina_A._%E2%80%93_Biathlon_WCh_2024_Nove_Mesto_1976.jpg/960px-Kuzmina_A._%E2%80%93_Biathlon_WCh_2024_Nove_Mesto_1976.jpg",
+"Pavel Hrdlička (Czech Wikipedia user Packa)",
+"CC BY-SA 4.0",
+0.83
+],
+"en:Ant": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Red_Ant_-_March_2025.jpg/960px-Red_Ant_-_March_2025.jpg",
+"Samantha Henneke from Seagrove, North Carolina, USA",
+"CC BY 2.0",
+1.42
+],
 "en:Antoine de Saint-Exupéry": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Antoine_de_Saint-Euxpery_%281920%29.jpg/960px-Antoine_de_Saint-Euxpery_%281920%29.jpg",
 "Unknown authorUnknown author",
 "Public domain",
 0.74
 ],
+"en:Antonio Vivaldi": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Vivaldi.jpg/960px-Vivaldi.jpg",
+"Unidentified painter",
+"Public domain",
+0.81
+],
+"en:Antonín Panenka": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Anton%C3%ADn_Panenka_2019_%28cropped%29.jpg/960px-Anton%C3%ADn_Panenka_2019_%28cropped%29.jpg",
+"David Sedlecký",
+"CC BY-SA 4.0",
+0.72
+],
+"en:Arctic tern": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Arctic_tern_%28Sterna_paradisaea%29_Flatey_3.jpg/960px-Arctic_tern_%28Sterna_paradisaea%29_Flatey_3.jpg",
+"Charles J. Sharp",
+"CC BY-SA 4.0",
+1.5
+],
+"en:Astana": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Astana_Esil_view.jpg/960px-Astana_Esil_view.jpg",
+"Dauren Nabijan",
+"CC0",
+1.5
+],
+"en:Augustus": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Augustus_of_Prima_Porta.jpg/960px-Augustus_of_Prima_Porta.jpg",
+"Justin Benttinen",
+"CC BY-SA 4.0",
+0.67
+],
 "en:Bat": [
 "https://upload.wikimedia.org/wikipedia/commons/7/77/Big-eared-townsend-fledermaus.jpg",
 "PD-USGov, exact author unknown",
 "Public domain",
 1.65
+],
+"en:Battle of Mohács": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/A_moh%C3%A1csi_csata_%28Des_T%C3%BCrckischen_Keysers_Solymon_schlacht_-_So_mit_dem_K%C3%BCnig_von_Hungern_gethan%2C_Bamberg%2C_1526%29.jpg/960px-A_moh%C3%A1csi_csata_%28Des_T%C3%BCrckischen_Keysers_Solymon_schlacht_-_So_mit_dem_K%C3%BCnig_von_Hungern_gethan%2C_Bamberg%2C_1526%29.jpg",
+"unknown",
+"Public domain",
+1.31
+],
+"en:Becherovka": [
+"https://upload.wikimedia.org/wikipedia/commons/d/d0/Becherovka_Original_-_lahev.png",
+"Karlovarská Becherovka",
+"CC BY-SA 3.0",
+0.4
+],
+"en:Bielsko-Biała": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Rynek_w_Bielsku.jpg/960px-Rynek_w_Bielsku.jpg",
+"Bieniecki Piotr",
+"CC BY-SA 4.0",
+1.5
 ],
 "en:Birch": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Betula_pendula_001.jpg/960px-Betula_pendula_001.jpg",
@@ -515,6 +593,24 @@ window.FOTKY={
 "Dr. Gordon D. McLaren",
 "Public domain",
 1.49
+],
+"en:Brothers Grimm": [
+"https://upload.wikimedia.org/wikipedia/commons/f/ff/Grimm.jpg",
+"Elisabeth Baumann",
+"Public domain",
+0.87
+],
+"en:Carlo Collodi": [
+"https://upload.wikimedia.org/wikipedia/commons/6/60/Carlo_Collodi.jpg",
+"Unknown authorUnknown author",
+"Public domain",
+0.78
+],
+"en:Central Park Zoo": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Central_Park_Zoo_area.jpg/960px-Central_Park_Zoo_area.jpg",
+"Tim Rodenberg",
+"CC BY 2.0",
+1.33
 ],
 "en:Chameleon": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Panther_Chameleon_738367_%28cropped%29.jpg/960px-Panther_Chameleon_738367_%28cropped%29.jpg",
@@ -558,11 +654,53 @@ window.FOTKY={
 "CC BY-SA 4.0",
 1.33
 ],
+"en:Common warthog": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Southern_warthog_%28Phacochoerus_africanus_sundevallii%29_male.jpg/960px-Southern_warthog_%28Phacochoerus_africanus_sundevallii%29_male.jpg",
+"Charles J. Sharp",
+"CC BY-SA 4.0",
+1.5
+],
+"en:Compact Cassette": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Compactcassette.jpg/960px-Compactcassette.jpg",
+"Thegreenj",
+"CC BY-SA 3.0",
+1.54
+],
+"en:DMC DeLorean": [
+"https://upload.wikimedia.org/wikipedia/commons/2/2c/Delorean_DMC-12_side.jpg",
+"Kevin Abato, www.grenexmedia.com",
+"CC BY-SA 3.0",
+1.4
+],
+"en:Dalmatian dog": [
+"https://upload.wikimedia.org/wikipedia/commons/6/68/Sun_Dog_Dalmatian.jpg",
+"Bradlien",
+"CC BY-SA 4.0",
+0.75
+],
+"en:Daniel Craig": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Daniel_Craig_TIFF_2025_Red_Carpet_%28cropped%29.jpg/960px-Daniel_Craig_TIFF_2025_Red_Carpet_%28cropped%29.jpg",
+"Max Surprenant",
+"CC BY 4.0",
+0.8
+],
+"en:Day of the Dead": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Catrina_3.jpg/960px-Catrina_3.jpg",
+"Paolaricaurte",
+"CC BY-SA 4.0",
+0.66
+],
 "en:Dendrochronology": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Tree.ring.arp.jpg/960px-Tree.ring.arp.jpg",
 "Arpingstone",
 "Public domain",
 1.34
+],
+"en:Disneyland": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Sleeping_Beauty_Castle_-_February_2024.png/960px-Sleeping_Beauty_Castle_-_February_2024.png",
+"Parksfan1955",
+"CC0",
+1.18
 ],
 "en:Dough": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Dough.jpg/960px-Dough.jpg",
@@ -576,11 +714,23 @@ window.FOTKY={
 "CC BY-SA 3.0",
 1.05
 ],
+"en:Edinburgh": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Skyline_of_Edinburgh.jpg/960px-Skyline_of_Edinburgh.jpg",
+"Andrew Colin",
+"CC BY 2.0",
+1.78
+],
 "en:Elbow": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Elbow_on_gray_background.jpg/960px-Elbow_on_gray_background.jpg",
 "Genusfotografen (Tommas Gunnarsson) / Wikimedia Sverige",
 "CC BY-SA 4.0",
 1.5
+],
+"en:Elton John": [
+"https://upload.wikimedia.org/wikipedia/commons/6/61/EltonDocBFILFF101024_%284_of_17%29_%28cropped%29.jpg",
+"Raph_PH",
+"CC BY 2.0",
+0.75
 ],
 "en:Emperor penguin": [
 "https://upload.wikimedia.org/wikipedia/commons/a/a3/Aptenodytes_forsteri_-Snow_Hill_Island%2C_Antarctica_-adults_and_juvenile-8.jpg",
@@ -600,6 +750,12 @@ window.FOTKY={
 "CC BY-SA 2.1 jp",
 1.0
 ],
+"en:Floppy disk": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Floppy_disk_2009_G1.jpg/960px-Floppy_disk_2009_G1.jpg",
+"George Chernilevsky",
+"Public domain",
+2.06
+],
 "en:Freddie Mercury": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Freddie_Mercury_performing_in_New_Haven%2C_CT%2C_November_1977.jpg/960px-Freddie_Mercury_performing_in_New_Haven%2C_CT%2C_November_1977.jpg",
 "Carl Lender",
@@ -618,17 +774,59 @@ window.FOTKY={
 "CC BY-SA 2.0",
 1.73
 ],
+"en:Gabriel García Márquez": [
+"https://upload.wikimedia.org/wikipedia/commons/0/0f/Gabriel_Garcia_Marquez.jpg",
+"Jose Lara",
+"CC BY-SA 2.0",
+0.67
+],
+"en:George Orwell": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/George_Orwell_press_photo.jpg/960px-George_Orwell_press_photo.jpg",
+"Branch of the National Union of Journalists (BNUJ).",
+"Public domain",
+0.74
+],
+"en:Giant panda": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Grosser_Panda.JPG/960px-Grosser_Panda.JPG",
+"J. Patrick Fischer",
+"CC BY-SA 3.0",
+1.5
+],
 "en:Gill": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Carp_gill_defect.jpg/960px-Carp_gill_defect.jpg",
 "Guitardude012",
 "CC BY 3.0",
 1.33
 ],
+"en:Giraffe": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Giraffe_Mikumi_National_Park.jpg/960px-Giraffe_Mikumi_National_Park.jpg",
+"Muhammad Mahdi Karim Facebook The making of this document wa",
+"GFDL 1.2",
+0.79
+],
+"en:Giulietta Masina": [
+"https://upload.wikimedia.org/wikipedia/commons/b/b9/Masinanightsofcabiria.jpg",
+"Lkwilliam",
+"CC BY-SA 4.0",
+1.0
+],
 "en:Giza pyramid complex": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Pyramids_of_the_Giza_Necropolis.jpg/960px-Pyramids_of_the_Giza_Necropolis.jpg",
 "KennyOMG",
 "CC BY-SA 4.0",
 2.4
+],
+"en:Guacamole": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Guacamole_IMGP1271.jpg/960px-Guacamole_IMGP1271.jpg",
+"Nikodem Nijaki",
+"CC BY-SA 3.0",
+1.51
+],
+"en:Hanafuda": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Hanafuda_Koi-Koi_Setup_1.jpg/960px-Hanafuda_Koi-Koi_Setup_1.jpg",
+"Marcus Richert",
+"CC BY 2.0",
+1.48
 ],
 "en:Hannibal": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Hannibal_Barca_bust_from_Capua_photo.jpg/960px-Hannibal_Barca_bust_from_Capua_photo.jpg",
@@ -648,11 +846,35 @@ window.FOTKY={
 "Public domain",
 0.7
 ],
+"en:Harrison Ford": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Harrison_Ford_-_Televerse_2025-03.jpg/960px-Harrison_Ford_-_Televerse_2025-03.jpg",
+"Kevin Paul",
+"CC BY 4.0",
+0.8
+],
+"en:Hayao Miyazaki": [
+"https://upload.wikimedia.org/wikipedia/commons/f/ff/HayaoMiyazakiCCJuly09.jpg",
+"Natasha Baucas at https://www.flickr.com/photos/sdnatasha/",
+"CC BY 2.0",
+0.66
+],
 "en:Heart": [
 "https://upload.wikimedia.org/wikipedia/commons/1/1b/Heart_anterior_exterior_view.png",
 "Jerm",
 "CC BY 2.5",
 0.66
+],
+"en:Heath Ledger": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Heath_Ledger_%282%29.jpg/960px-Heath_Ledger_%282%29.jpg",
+"Howie",
+"CC BY-SA 2.0",
+1.02
+],
+"en:Hobbiton Movie Set": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Waterhouse_Lake_Front.jpg/960px-Waterhouse_Lake_Front.jpg",
+"Harsh.gavhane",
+"CC BY-SA 4.0",
+1.33
 ],
 "en:Horseshoe magnet": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/VFPt_horseshoe-magnet.svg/960px-VFPt_horseshoe-magnet.svg.png",
@@ -696,6 +918,36 @@ window.FOTKY={
 "Public domain",
 0.75
 ],
+"en:Jalapeño": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Immature_jalapeno_capsicum_annuum_var_annuum.jpeg/960px-Immature_jalapeno_capsicum_annuum_var_annuum.jpeg",
+"",
+"CC BY-SA 3.0",
+1.33
+],
+"en:Jičín": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Czechia%2C_Jicin%2C_Wallenstein%27s_square_in_Spring.jpg/960px-Czechia%2C_Jicin%2C_Wallenstein%27s_square_in_Spring.jpg",
+"David Paloch (User:Caroig)",
+"CC BY-SA 3.0",
+1.33
+],
+"en:John Williams": [
+"https://upload.wikimedia.org/wikipedia/commons/a/a4/John_Williams_2024.jpg",
+"Lindseysharpe",
+"CC BY-SA 4.0",
+0.8
+],
+"en:Johnny Depp": [
+"https://upload.wikimedia.org/wikipedia/commons/2/21/Johnny_Depp_2020.jpg",
+"Harald Krichel",
+"CC BY-SA 3.0",
+0.73
+],
+"en:Josef Čapek": [
+"https://upload.wikimedia.org/wikipedia/commons/0/09/Josef_Capek_1937.jpg",
+"AnonymousUnknown author",
+"Public domain",
+0.68
+],
 "en:Judo": [
 "https://upload.wikimedia.org/wikipedia/commons/c/ce/Jigoro_Kano_and_Kyuzo_Mifune_%28restoration%29.jpg",
 "published by ベースボール・マガジン社",
@@ -714,11 +966,29 @@ window.FOTKY={
 "CC BY-SA 4.0",
 1.5
 ],
+"en:Kofola": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Sklenice_Kofola.jpg/960px-Sklenice_Kofola.jpg",
+"Martin Strachoň",
+"CC BY-SA 3.0",
+1.5
+],
+"en:Lagos": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Lagos-centre-from-executive-lounge-Continental-hotel-2026-IMG_7970.jpg/960px-Lagos-centre-from-executive-lounge-Continental-hotel-2026-IMG_7970.jpg",
+"FrankvEck",
+"CC BY-SA 4.0",
+1.34
+],
 "en:Larix decidua": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/L%27A_de_Bran%2C_%281798_m%29_Val_d%27Anniviers._Europese_larix_%28Larix_decidua%29_01.JPG/960px-L%27A_de_Bran%2C_%281798_m%29_Val_d%27Anniviers._Europese_larix_%28Larix_decidua%29_01.JPG",
 "Dominicus Johannes Bergsma",
 "CC BY-SA 4.0",
 1.5
+],
+"en:Libuše Šafránková": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Libu%C5%A1e_%C5%A0afr%C3%A1nkov%C3%A1.jpg/960px-Libu%C5%A1e_%C5%A0afr%C3%A1nkov%C3%A1.jpg",
+"Roman Bureš",
+"CC BY-SA 3.0",
+0.78
 ],
 "en:Lightning": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg/960px-Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
@@ -732,11 +1002,47 @@ window.FOTKY={
 "Public domain",
 0.69
 ],
+"en:Marble": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Marmo_z17.JPG/960px-Marmo_z17.JPG",
+"Zyance",
+"CC BY-SA 2.5",
+1.33
+],
+"en:Marie Curie": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Marie_Curie_c._1920s.jpg/960px-Marie_Curie_c._1920s.jpg",
+"Henri Manuel",
+"Public domain",
+0.74
+],
 "en:Mask of Tutankhamun": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/CairoEgMuseumTaaMaskMostlyPhotographed.jpg/960px-CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
 "Roland Unger",
 "Public domain",
 0.8
+],
+"en:Michal Kováč": [
+"https://upload.wikimedia.org/wikipedia/commons/6/67/Michal_Kov%C3%A1%C4%8D.jpg",
+"Bodajozef",
+"CC BY-SA 3.0",
+0.68
+],
+"en:Mikhail Bulgakov": [
+"https://upload.wikimedia.org/wikipedia/commons/c/c1/%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB-%D0%91%D1%83%D0%BB%D0%B3%D0%B0%D0%BA%D0%BE%D0%B2.jpg",
+"Moisej Nappelbaum",
+"Public domain",
+0.75
+],
+"en:Miloš Forman": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Milo%C5%A1_Forman_1999.jpg/960px-Milo%C5%A1_Forman_1999.jpg",
+"Skrnik",
+"CC BY-SA 4.0",
+0.84
+],
+"en:Mjölnir": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Claes_Kurck_Sk%C3%A5ne_hammer_-_HST_DIG55488_original_%28cropped%29.jpg/960px-Claes_Kurck_Sk%C3%A5ne_hammer_-_HST_DIG55488_original_%28cropped%29.jpg",
+"Ola Myrin, Statens historiska museum/SHM",
+"CC BY 4.0",
+0.91
 ],
 "en:Mont-Saint-Michel": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mont-Saint-Michel_vu_du_ciel.jpg/960px-Mont-Saint-Michel_vu_du_ciel.jpg",
@@ -744,11 +1050,47 @@ window.FOTKY={
 "CC BY-SA 4.0",
 1.78
 ],
+"en:Moritzburg Castle": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Luftbild_Schloss_Moritzburg_2014-03-29_1.JPG/960px-Luftbild_Schloss_Moritzburg_2014-03-29_1.JPG",
+"Carsten Pietzsch",
+"CC0",
+1.5
+],
+"en:Most SNP": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Most_SNP%2C_Bratislava_%28by_Pudelek%29.JPG/960px-Most_SNP%2C_Bratislava_%28by_Pudelek%29.JPG",
+"Pudelek (Marcin Szala)",
+"CC BY-SA 3.0",
+1.49
+],
+"en:Munich Agreement": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Munich_Agreement_Bundesarchiv_Bild_183-R69173.jpg/960px-Munich_Agreement_Bundesarchiv_Bild_183-R69173.jpg",
+"Unknown authorUnknown author",
+"CC BY-SA 3.0 de",
+1.33
+],
 "en:Napoleon": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg/960px-Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
 "Jacques-Louis David",
 "Public domain",
 0.6
+],
+"en:New Zealand": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Flag_of_New_Zealand.svg/960px-Flag_of_New_Zealand.svg.png",
+"Original: Albert Hastings Markham Vector: Zscout370, Hugh Ja",
+"Public domain",
+2.0
+],
+"en:Nikita Khrushchev": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/1956_Press_Photo_Communist_Party_Secretary_Nikita_S._Khrushchev_in_Moscow_%28cropped%29.jpg/960px-1956_Press_Photo_Communist_Party_Secretary_Nikita_S._Khrushchev_in_Moscow_%28cropped%29.jpg",
+"TASS",
+"Public domain",
+0.75
+],
+"en:Ocellaris clownfish": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Clown_fish_in_the_Andaman_Coral_Reef.jpg/960px-Clown_fish_in_the_Andaman_Coral_Reef.jpg",
+"Ritiks",
+"CC BY-SA 3.0",
+1.49
 ],
 "en:Octopus": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/960px-Octopus2.jpg",
@@ -786,11 +1128,35 @@ window.FOTKY={
 "CC BY-SA 3.0",
 2.08
 ],
+"en:Parmesan": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Parmigiano_Reggiano%2C_Italien%2C_Europ%C3%A4ische_Union.jpg/960px-Parmigiano_Reggiano%2C_Italien%2C_Europ%C3%A4ische_Union.jpg",
+"Naturpuur",
+"CC BY-SA 4.0",
+0.97
+],
 "en:Peloton": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Giro_d%27Italia_2018_-_Tel_Aviv_%282%29.jpg/960px-Giro_d%27Italia_2018_-_Tel_Aviv_%282%29.jpg",
 "Dotan Doron",
 "CC BY-SA 4.0",
 1.5
+],
+"en:Peter Jackson": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Peter_Jackson_SDCC_2014.jpg/960px-Peter_Jackson_SDCC_2014.jpg",
+"Gage Skidmore",
+"CC BY-SA 2.0",
+0.71
+],
+"en:Phonograph record": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Vinilos_distintos_tama%C3%B1os.jpg/960px-Vinilos_distintos_tama%C3%B1os.jpg",
+"Banfield",
+"CC BY-SA 3.0",
+2.56
+],
+"en:Pizza Margherita": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg/960px-Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg",
+"Bex Walton from London, England",
+"CC BY 2.0",
+1.0
 ],
 "en:Plate armour": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Lossy-page1-2122px-H%C3%A4strustning_-_Livrustkammaren_-_72697_aaa.jpg/960px-Lossy-page1-2122px-H%C3%A4strustning_-_Livrustkammaren_-_72697_aaa.jpg",
@@ -804,11 +1170,23 @@ window.FOTKY={
 "CC BY-SA 4.0",
 1.5
 ],
+"en:Pong": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Signed_Pong_Cabinet.jpg/960px-Signed_Pong_Cabinet.jpg",
+"Chris Rand",
+"CC BY-SA 3.0",
+0.61
+],
 "en:Pupa": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Cetoine_global.jpg/960px-Cetoine_global.jpg",
 "Didier Descouens",
 "CC BY-SA 3.0",
 2.08
+],
+"en:Quentin Tarantino": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Quentin_Tarantino_by_Gage_Skidmore.jpg/960px-Quentin_Tarantino_by_Gage_Skidmore.jpg",
+"Gage Skidmore",
+"CC BY-SA 3.0",
+0.75
 ],
 "en:Quill": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/%D7%A7%D7%9C%D7%A3%2C_%D7%A0%D7%95%D7%A6%D7%94_%D7%95%D7%93%D7%99%D7%95.jpg/960px-%D7%A7%D7%9C%D7%A3%2C_%D7%A0%D7%95%D7%A6%D7%94_%D7%95%D7%93%D7%99%D7%95.jpg",
@@ -816,16 +1194,52 @@ window.FOTKY={
 "CC BY-SA 4.0",
 0.68
 ],
+"en:Radio Free Europe/Radio Liberty": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Radio_Free_Europe_%28Radio_Liberty%29_building_in_Prague-Stra%C5%A1nice_02.jpg/960px-Radio_Free_Europe_%28Radio_Liberty%29_building_in_Prague-Stra%C5%A1nice_02.jpg",
+"Skot",
+"CC BY-SA 4.0",
+1.43
+],
 "en:Raisin": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Raisins_01.jpg/960px-Raisins_01.jpg",
 "Paweł Kuźniar (Jojo_1, Jojo)",
 "CC BY-SA 3.0",
 1.59
 ],
+"en:Ratatouille": [
+"https://upload.wikimedia.org/wikipedia/commons/3/37/Ratatouille_home_cooked.jpg",
+"Jack145945",
+"CC0",
+1.0
+],
 "en:Red blood cell": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Blausen_0761_RedBloodCells.png/960px-Blausen_0761_RedBloodCells.png",
 "BruceBlaus. When using this image in external sources it can",
 "CC BY 3.0",
+1.0
+],
+"en:Robert Downey Jr.": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/RobertDowneyJr-byPhilipRomano7_%28cropped%29.jpg/960px-RobertDowneyJr-byPhilipRomano7_%28cropped%29.jpg",
+"PhilipRomano",
+"CC BY-SA 4.0",
+0.67
+],
+"en:Roe deer": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Roe_deer_%28Capreolus_capreolus%29_young_male_Cumnor.jpg/960px-Roe_deer_%28Capreolus_capreolus%29_young_male_Cumnor.jpg",
+"Charles J. Sharp",
+"CC BY-SA 4.0",
+1.5
+],
+"en:Rotary dial": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Rotarydial.JPG/960px-Rotarydial.JPG",
+"R Sull / Dhscommtech at English Wikipedia",
+"CC BY-SA 3.0",
+0.86
+],
+"en:Rubik’s Cube": [
+"https://upload.wikimedia.org/wikipedia/commons/6/61/Rubiks_cube_solved.jpg",
+"Mike Gonzalez (TheCoffee)",
+"CC BY-SA 3.0",
 1.0
 ],
 "en:Saffron": [
@@ -845,6 +1259,18 @@ window.FOTKY={
 "Sophie Gengembre Anderson",
 "Public domain",
 0.79
+],
+"en:Scottish Highlands": [
+"https://upload.wikimedia.org/wikipedia/commons/7/74/Scottish_Highlands_and_Lowlands.png",
+"Jrockley",
+"Public domain",
+0.76
+],
+"en:Scurvy": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Scorbutic_gums.jpg/960px-Scorbutic_gums.jpg",
+"Centers for Disease Control and Prevention",
+"Public domain",
+1.66
 ],
 "en:Seismometer": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Kinemetrics_seismograph.jpg/960px-Kinemetrics_seismograph.jpg",
@@ -870,6 +1296,12 @@ window.FOTKY={
 "Public domain",
 0.68
 ],
+"en:Sloth": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Bicho-pregui%C3%A7a_3.jpg/960px-Bicho-pregui%C3%A7a_3.jpg",
+"Daniella Maraschiello",
+"CC BY-SA 4.0",
+1.5
+],
 "en:Snow White": [
 "https://upload.wikimedia.org/wikipedia/commons/7/78/Snow_White_and_the_Seven_Dwarfs_2.png",
 "",
@@ -880,6 +1312,12 @@ window.FOTKY={
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/SnowyOwlAmericanBlackDuck.jpg/960px-SnowyOwlAmericanBlackDuck.jpg",
 "Chuck Homler d/b/a Focus On Wildlife",
 "CC BY-SA 3.0",
+1.5
+],
+"en:Spider web": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/A_classic_circular_form_spider%27s_web.jpg/960px-A_classic_circular_form_spider%27s_web.jpg",
+"Stephencdickson",
+"CC BY-SA 4.0",
 1.5
 ],
 "en:Stade Roland Garros": [
@@ -900,11 +1338,35 @@ window.FOTKY={
 "CC BY-SA 4.0",
 1.0
 ],
+"en:Steve Jobs": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg/960px-Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg",
+"Matthew Yohe",
+"CC BY-SA 3.0",
+0.75
+],
 "en:Strait of Gibraltar": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/STS059-238-074_Strait_of_Gibraltar.jpg/960px-STS059-238-074_Strait_of_Gibraltar.jpg",
 "NASA",
 "Public domain",
 1.01
+],
+"en:Suez Canal": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Iss016e019375.jpg/960px-Iss016e019375.jpg",
+"NASA",
+"Public domain",
+0.66
+],
+"en:Tataouine": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Tataouine_by_night.jpg/960px-Tataouine_by_night.jpg",
+"Averater",
+"CC BY-SA 3.0",
+1.5
+],
+"en:Tetris": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Tetris_logo_2019.svg/960px-Tetris_logo_2019.svg.png",
+"The Tetris Company",
+"Public domain",
+1.44
 ],
 "en:The Adventures of Pinocchio": [
 "https://upload.wikimedia.org/wikipedia/commons/6/65/Pinocchio.jpg",
@@ -918,6 +1380,12 @@ window.FOTKY={
 "Public domain",
 1.63
 ],
+"en:Tom Hanks": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/TomHanksPrincEdw031223_%2811_of_41%29_%28cropped%29.jpg/960px-TomHanksPrincEdw031223_%2811_of_41%29_%28cropped%29.jpg",
+"Raph_PH",
+"CC BY 2.0",
+0.72
+],
 "en:Tomato": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/960px-Tomato_je.jpg",
 "Softeis",
@@ -930,11 +1398,23 @@ window.FOTKY={
 "CC BY-SA 4.0",
 0.94
 ],
+"en:Trabant 601": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/1988_VEB_Sachenring_Trabant_P601S_Beige_%281_bearb_Sp%29_%28cropped%29.jpg/960px-1988_VEB_Sachenring_Trabant_P601S_Beige_%281_bearb_Sp%29_%28cropped%29.jpg",
+"Damian B Oh",
+"CC BY-SA 4.0",
+1.33
+],
 "en:Turnip": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Turnip_2622027.jpg/960px-Turnip_2622027.jpg",
 "thebittenword.com",
 "CC BY 2.0",
 1.5
+],
+"en:Tyrannosaurus": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Tyrannosaurus_Rex_Holotype.jpg/960px-Tyrannosaurus_Rex_Holotype.jpg",
+"ScottRobertAnselmo",
+"CC BY-SA 3.0",
+1.51
 ],
 "en:Viking ships": [
 "https://upload.wikimedia.org/wikipedia/commons/d/d6/Moragsoorm.jpg",
@@ -947,6 +1427,30 @@ window.FOTKY={
 "Fritz Geller-Grimm",
 "CC BY-SA 2.5",
 1.5
+],
+"en:Václav Vorlíček": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Vaclav_Vorlicek.jpg/960px-Vaclav_Vorlicek.jpg",
+"che (Please credit as \"Petr Novák, Wikipedia\" in case you us",
+"CC BY-SA 3.0",
+1.5
+],
+"en:Wolf": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Eurasian_wolf_2.jpg/960px-Eurasian_wolf_2.jpg",
+"User:Mas3cf",
+"CC BY-SA 4.0",
+1.29
+],
+"en:Woolly mammoth": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Siegsdorfer_Mammut.jpg/960px-Siegsdorfer_Mammut.jpg",
+"Lou.gruber",
+"Public domain",
+1.3
+],
+"en:Škoda Favorit": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Favorit_1994_corp.jpg/960px-Favorit_1994_corp.jpg",
+"Kankolka",
+"CC BY-SA 4.0",
+1.36
 ],
 "Čičmany": [
 "https://upload.wikimedia.org/wikipedia/commons/c/ca/Cicmany-radenov_dom.jpg",

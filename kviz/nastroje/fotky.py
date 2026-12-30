@@ -9,7 +9,7 @@ def api(host,**p):
         except Exception as e:
             if i==3:raise
             time.sleep(min(90,int((getattr(e,'headers',None) or {}).get('Retry-After') or 20)))
-S=sorted(set(re.findall(r"'w:([^']+)'\]",open('otazky.js',encoding='utf-8').read())))
+S=sorted(set(re.findall(r"'w:([^']+)'\]",(open('otazky.js',encoding='utf-8').read()+open('otazky2.js',encoding='utf-8').read()).replace("\\'",'’'))))
 by={}
 for s in S:
     m=re.match(r'(en|cs):(.+)',s);l,t=(m[1],m[2]) if m else ('sk',s);by.setdefault(l,{})[t]=s

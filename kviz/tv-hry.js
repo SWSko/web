@@ -1,6 +1,6 @@
 // Jednotlivé typy kôl na televízore. Každý typ: priprav (zadanie), mobil (čo dostane telefón), sprava (čo telefón poslal), tv/vysl (kreslenie), vyhodnot (body).
 window.TVHRY=T=>{'use strict';
-const{es,FARBY,mono,DX,DY,bludSvg}=SP,{obr,vlajka,graf,cis,nacitaj}=OBR,{mies,vez,hraci,hotovo,N}=T,$=id=>document.getElementById(id),R=n=>Math.floor(Math.random()*n);
+const{es,FARBY,mono}=SP,{obr,vlajka,graf,cis,nacitaj}=OBR,{mies,vez,hraci,hotovo,N}=T,$=id=>document.getElementById(id),R=n=>Math.floor(Math.random()*n);
 const BODY=[1000,850,700,600,500,400,300,200],sek=ms=>(ms/1000).toFixed(1).replace('.',',')+' s';
 // body podľa poradia, rovnaký výsledok = rovnaké body
 const podla=(z,kluc)=>{const s=z.map(h=>[h,kluc(h)]).sort((a,b)=>a[1]-b[1]);s.forEach(([h,k])=>{h.zisk=BODY[s.findIndex(x=>x[1]===k)]})};
@@ -12,11 +12,12 @@ const preteky=postup=>{podla(hraci().filter(h=>h.k.ciel),h=>h.k.ciel);for(const 
 const moznosti=(m,spr,kto)=>`<div class="mo${m.some(x=>x.length>20)?' dl':''}">${m.map((x,i)=>`<div class="${spr===undefined?'':i===spr?'dobra':'zla'}"><b>${'ABCDEF'[i]}</b><span>${es(x)}</span>${kto?`<i>${kto(i).map(h=>mono(h)).join('')}</i>`:''}</div>`).join('')}</div>`;
 
 const kviz={cas:()=>N.cas,otazka:true,
- priprav(){const v=T.otazka();const K={tema:v.k,t:v.t,o:v.o,vl:v.vl,vys:v.vys,m:mies(v.m)};K.spr=K.m.indexOf(v.m[0]);nacitaj(K.o);return K},
+ priprav(){const v=T.otazka();const K={tema:v.k,t:v.t,o:v.o,vl:v.vl,vys:v.vys,ob:v.ob,m:mies(v.m)};K.spr=K.m.indexOf(v.m[0]);nacitaj(K.o);return K},
  citanie:K=>2200+K.t.length*45,
  tv:(K,cita)=>`<div class="ot${K.t.length>70?' dl':''}">${K.vl?vlajka(K.vl):''}<h1>${es(K.t)}</h1></div><div class="${cita?'skry':''}">${moznosti(K.m)}</div>`,
- mobil:(K,h)=>({m:K.m,moj:h.k.i??null}),
- sprava(K,h,d,zost){if(Number.isInteger(d.i)&&d.i>=0&&d.i<4){h.k.i=d.i;h.k.zost=zost;hotovo(h)}},
+ mobil:(K,h)=>({m:K.m,moj:h.k.i??null,skry:h.k.skry||null,pol:!h.pol}),
+ // 50 na 50: raz za hru, dve zlé možnosti zmiznú len tomu, kto si ich dal preč
+ sprava(K,h,d,zost){if(d.pol){if(!h.pol){h.pol=1;h.k.skry=mies([0,1,2,3].filter(i=>i!==K.spr)).slice(0,2);T.zmena(h)}return}if(h.k.skry&&h.k.skry.includes(d.i))return;if(Number.isInteger(d.i)&&d.i>=0&&d.i<4){h.k.i=d.i;h.k.zost=zost;hotovo(h)}},
  // dieťaťu ubúda bonus za rýchlosť o polovicu pomalšie
  vyhodnot(K){for(const h of hraci())h.zisk=h.k.i===K.spr?500+Math.round((h.dieta?1-(1-h.k.zost)/2:h.k.zost)*50)*10:0},
  vysl(K){const o=K.vl?vlajka(K.vl):obr(K.o);return`<div class="vy${o?'':' bez'}"><div><p class="mt">${es(K.t)}</p><h1>${es(K.m[K.spr])}</h1><p class="vs">${es(K.vys)}</p></div>${o}</div>${moznosti(K.m,K.spr,i=>hraci().filter(h=>h.k.i===i))}`},
@@ -40,19 +41,6 @@ const zorad={nazov:'Zoraď',popis:'Ťukaj na štyri položky v správnom poradí
  vysl:K=>`<div class="vy"><div><p class="mt">${es(K.t)}</p>${graf(K.j,K.p.map(([n,v])=>({n,v,z:1}))).replace('class="graf"',`class="graf${K.j==='rok'?' roky':''}"`)}<p class="vs">${es(K.vys)}</p></div>${tabulka(h=>h.k.p?`${h.k.d} zo 4 na mieste`:'bez odpovede')}</div>`,
  moje:(K,h)=>[h.k.d===4?'Všetko správne':h.k.p?`${h.k.d} zo 4 na mieste`:'Čas vypršal','']};
 
-const cesta=(b,n)=>{const d=Array(n*n).fill(-1),q=[0];d[0]=0;for(const i of q)for(let s=0;s<4;s++)if(b[i]&1<<s){const j=i+DX[s]+DY[s]*n;if(d[j]<0){d[j]=d[i]+1;q.push(j)}}return d[n*n-1]};
-const bludisko={nazov:'Bludisko',popis:'Potiahni prstom smerom, kam chceš ísť. Kto prvý príde do cieľa?',cas:()=>90,n:12,
- priprav(){const n=this.n;let b,D;do{b=Array(n*n).fill(0);const vid=new Set([0]),st=[0];while(st.length){const i=st[st.length-1],x=i%n,y=i/n|0,m=[0,1,2,3].filter(s=>{const X=x+DX[s],Y=y+DY[s];return X>=0&&Y>=0&&X<n&&Y<n&&!vid.has(Y*n+X)});if(!m.length){st.pop();continue}const s=m[R(m.length)],j=i+DX[s]+DY[s]*n;b[i]|=1<<s;b[j]|=1<<(s+2)%4;vid.add(j);st.push(j)}
-   // pár stien navyše preč, aby existovalo viac ciest
-   for(let k=0;k<8;k++){const x=R(n-1),y=R(n-1),s=1+R(2),i=y*n+x,j=i+DX[s]+DY[s]*n;b[i]|=1<<s;b[j]|=1<<(s+2)%4}D=cesta(b,n)}while(D<30||D>56);return{b,n}},
- tv:K=>`<div class="hra">${bludSvg(K.b,K.n,hraci().map((h,i)=>`<circle id="bb${es(h.id)}" r=".3" fill="${FARBY[h.f]}" stroke="#17131f" stroke-width=".06" style="transform:${K.H.poz(K,h,i)}"/>`).join(''))}<div><h1>Bludisko</h1><p>Zľava hore do bieleho cieľa vpravo dole.</p><ol class="ciel" id="ciel"></ol></div></div>`,
- poz(K,h,i){const p=h.k.p||0,o=(i%3-1)*.12,u=((i/3|0)-1)*.12;return`translate(${p%K.n+.5+o}px,${(p/K.n|0)+.5+u}px)`},
- obnov(K){hraci().forEach((h,i)=>{const e=$('bb'+h.id);if(e)e.style.transform=this.poz(K,h,i)});ciele()},
- mobil:(K,h)=>({b:K.b,n:K.n,moj:h.k.p||0,ciel:h.k.ciel||0}),
- sprava(K,h,d,z,t){if(Number.isInteger(d.p)&&d.p>=0&&d.p<K.n*K.n){h.k.p=d.p;if(d.p===K.n*K.n-1){h.k.ciel=t;hotovo(h)}else this.obnov(K)}},
- vyhodnot(K){preteky(h=>{const p=h.k.p||0;return(p%K.n+(p/K.n|0))/(2*K.n-2)})},
- vysl:K=>`<div class="hra">${bludSvg(K.b,K.n)}<div><h1>${kto()}</h1>${tabulka(h=>h.k.ciel?sek(h.k.ciel):'nedošlo do cieľa')}</div></div>`,
- moje:(K,h)=>[h.k.ciel?'V cieli za '+sek(h.k.ciel):'Tentoraz bez cieľa','']};
 const kto=()=>{const z=zoradeni().filter(h=>h.k.ciel);return z.length?'Najrýchlejší čas: '+es(z[0].meno):'Do cieľa nikto'};
 const ciele=()=>{const e=$('ciel');if(e)e.innerHTML=hraci().filter(h=>h.k.ciel).sort((a,b)=>a.k.ciel-b.k.ciel).map(h=>`<li>${mono(h)}<b>${es(h.meno)}</b><span>${sek(h.k.ciel)}</span></li>`).join('')};
 
@@ -112,4 +100,4 @@ const kreslenie={nazov:'Kresli a hádaj',popis:'Jeden kreslí na mobile, ostatn�
  vysl:K=>`<div class="hra"><canvas id="pl" width="900" height="900"></canvas><div><p class="mt">Kreslí ${es(K.meno)}</p><h1>${es(K.m[K.spr])}</h1>${tabulka(h=>h.id===K.kto?'kreslí':h.k.i===undefined?'bez tipu':K.m[h.k.i])}</div></div>`,
  moje:(K,h)=>h.id===K.kto?['Koniec kreslenia','Čím viac ľudí uhádne, tým viac bodov.']:[h.k.i===K.spr?'Uhádnuté':'Tentoraz nie','Bolo to: '+K.m[K.spr]]};
 
-const HRY={kviz,odhad,zorad,bludisko,pexeso,postreh,pocitanie,slovo,kreslenie};HRY.uvod=uvodHry;return HRY};
+const HRY={kviz,odhad,zorad,pexeso,postreh,pocitanie,slovo,kreslenie};HRY.uvod=uvodHry;return HRY};
