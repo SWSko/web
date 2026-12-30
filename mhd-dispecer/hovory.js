@@ -24,7 +24,7 @@ hadka:{vh:3,da:(s,v)=>v.n>22,s:[['Vzadu sa hádajú dvaja cestujúci a začína 
 skolka:{vh:2,da:(s,v)=>v.si>0&&v.si<v.plan.stops.length-2,s:[[(s,v)=>`Na zastávke ${dalsia(v)} dobieha škôlka, asi dvadsať detí.`,.3],[(s,v)=>`Škôlka je ešte cez dva prechody od zastávky ${dalsia(v)} a učiteľka máva. Bude to chvíľu trvať.`,.8]],o:{
  ano:['Počkaj na ne',['R','Deti mávajú, ideme.|d2 c3 v1|pochvala:.25:8-20'],['r','Obúvali sme aj stratenú topánku. Štyri minúty sú preč.|d4 c-1']],
  nie:['Nečakaj, máš poriadok',['r','Učiteľka len mávla rukou, vraj pôjdu ďalším.|v0'],['R','Boli už pri dverách. Dve plačú.|c-4 v-2|viral:.35:5-15']]}},
-zhluk:{vh:4,da:(s,v)=>s.predoMnou(v)<s.iv(v.li)*.35,s:[['Idem tesne za kolegom z našej linky a vozím vzduch. Mám sa zdržať?',.3],['Vozidlo našej linky je tesne predo mnou, ale za mnou nikto dlho nejde.',.8]],o:{
+zhluk:{vh:4,da:(s,v)=>(v.mesk||0)<=30&&!v.blokOd&&s.predoMnou(v)<s.iv(v.li)*.35,s:[['Idem tesne za kolegom z našej linky a vozím vzduch. Mám sa zdržať?',.3],['Vozidlo našej linky je tesne predo mnou, ale za mnou nikto dlho nejde.',.8]],o:{
  ano:['Zdrž sa 3 minúty',['R','Dobre, spravím medzeru.|d3 c2 v1'],['r','Stojím a ľudia za mnou čakajú o to dlhšie.|d3 c-3']],
  pred:['Vymeňte sa, ber zastávky namiesto neho',['r','Striedame sa, funguje to.|c3 v2'],['R','Zmätok, ľudia nevedia, kam nastúpiť.|c-2']],
  nie:['Pokračuj podľa poriadku',['R','Idem, obaja poloprázdni.|c-1'],['r','Rozumiem, aspoň nebude diera za nami.|c1']]}},
