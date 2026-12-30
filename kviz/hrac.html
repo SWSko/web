@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gaučový kvíz: hráč</title>
+<meta name="theme-color" content="#0d3a3f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffc53d'/><text x='16' y='24' font-size='22' font-weight='800' text-anchor='middle' font-family='sans-serif' fill='%230a2c30'>?</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--tma:#0a2c30;--poz:#0d3a3f;--plo:#155057;--lin:#2a6a71;--kr:#fff6e3;--tl:#a9cdc9;--A:#ff7a63;--B:#ffc53d;--C:#5cbcff;--D:#c3a5ff;--ok:#7be08f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--poz);color:var(--kr);font:500 18px/1.35 "Bricolage Grotesque",system-ui,sans-serif;touch-action:manipulation;overscroll-behavior:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,p{margin:0}h1{font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--kr);outline-offset:2px}
+header{display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--tma);font-weight:700}header span:last-child{margin-left:auto;font-variant-numeric:tabular-nums}
+#siet{background:var(--A);color:var(--tma);font-weight:700;padding:8px 16px;text-align:center}[hidden]{display:none!important}
+main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:16px}
+.str{margin:auto 0;display:flex;flex-direction:column;gap:16px}.str p{color:var(--tl);font-size:20px}
+.velke{font-size:84px;line-height:1}
+label{display:flex;flex-direction:column;gap:6px;color:var(--tl)}
+input{background:var(--tma);border:2px solid var(--lin);border-radius:12px;padding:12px 14px;font-size:22px;color:var(--kr);width:100%}#kod{text-transform:uppercase;letter-spacing:.2em}
+.avy{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.avy button{font-size:28px;line-height:1;background:var(--plo);border:3px solid transparent;border-radius:12px;height:52px;padding:0}.avy button[aria-pressed=true]{background:var(--lin);border-color:var(--B)}
+.hl{background:var(--B);color:var(--tma);border:0;border-radius:14px;font-weight:800;font-size:22px;padding:15px 20px;width:100%}.hl:active{background:#ffd566}
+.ti{background:none;border:0;color:var(--tl);text-decoration:underline;padding:12px;font-size:17px}
+.cas{height:10px;border-radius:10px;background:var(--tma);overflow:hidden;margin-bottom:12px;flex:none}.cas b{display:block;height:100%;background:var(--kr);transform-origin:left}
+.mo{flex:1;display:grid;grid-template-rows:repeat(4,1fr);gap:10px}
+.m{background:var(--k);color:var(--tma);border:4px solid transparent;border-radius:16px;display:flex;align-items:center;gap:14px;padding:8px 14px;text-align:left;font-weight:700;font-size:22px;line-height:1.12;overflow-wrap:anywhere}
+.m b{flex:none;width:46px;height:46px;border-radius:11px;background:var(--tma);color:var(--k);display:grid;place-items:center;font-size:27px;font-weight:800}
+.m:disabled{cursor:default;opacity:.28;color:var(--tma)}.m.moja:disabled{opacity:1;border-color:var(--kr)}
+.pod{text-align:center;padding-top:12px;color:var(--tl);min-height:38px}
+body.dobre{background:#1c6b40}body.dobre .str p,body.dobre .ti{color:var(--kr)}body.zle{background:#7c2f2a}body.zle .str p{color:var(--kr)}
+@media (orientation:landscape) and (max-height:520px){.mo{grid-template:1fr 1fr/1fr 1fr}.velke{font-size:52px}}
+</style>
+</head>
+<body>
+<header id="hl" hidden><span id="hav"></span><span id="hme"></span><span id="hbo"></span></header>
+<div id="siet" role="status" hidden></div>
+<main id="p"></main>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
+<script src="hrac.js"></script>
+</body>
+</html>
