@@ -88,20 +88,21 @@ P.doServisu=function(p){const e=p.ev;let b=null;for(const x of this.park)if(x.kd
 P.vypravVsetky=function(lim){let n=0;for(const p of this.por.slice().sort((a,b)=>(a.ev?.stav??100)-(b.ev?.stav??100))){if(p.docas||!p.ev||p.ev.stav>=lim)continue;const x=this.lepsie(p);if(x&&this.prehod(p,x)===true)n++}return n};
 // ---------- ciele zmeny
 const vcas=s=>(s.udH||[]).filter(h=>U[h.k]&&U[h.k].v.length),re=h=>h.z.length?h.z[0][0]-h.t0:null,nez=s=>s.linky.reduce((a,l)=>a+(l.st.nezr||0),0);
+P.bezZ=function(){return vcas(this).filter(h=>h.hot&&h.sam&&!h.z.length).length};
 const CIELE=G.CIELE={
 nezr:{n:'Vynechaj najviac pár spojov',da:s=>s.o.typ!=='noc',f:s=>{const n=nez(s),m=Math.ceil(s.por.length*.06);return[n<=m,'vynechané '+n+', povolených '+m+(!s.fin&&s.hrozi().n?', hrozí '+s.hrozi().n:'')]}},
 rychlo:{n:'Rozhodni každú udalosť do 5 minút',da:()=>true,f:s=>{const n=vcas(s).filter(h=>{const r=re(h);return r==null?(h.hot||s.now)-h.t0>300:r>300}).length;return[n===0,n?'neskoro: '+n:'zatiaľ všetky']}},
 presne:{n:'Presnosť aspoň 90 %',da:s=>s.pocasie!=='sneh',f:s=>{const x=s.ziva().toc;return[x>=90,Math.floor(x)+' %']}},
-spok:{n:'Spokojnosť aspoň 93 %',da:()=>true,f:s=>{const x=s.spokojnost();return[x>=93,Math.floor(x)+' %']}},
+spok:{n:'Spokojnosť aspoň 78 %',da:()=>true,f:s=>{const x=s.spokojnost();return[x>=78,Math.floor(x)+' %']}},
 rozp:{n:'Zmesti sa do rozpočtu',da:()=>true,f:s=>[s.roz.min<=s.roz.lim,Math.round(s.roz.min/s.roz.lim*100)+' % minutých']},
 sprav:{n:'Neignoruj žiadnu správu ani telefonát',da:()=>true,f:s=>[!(s.nicB||s.nicH),s.nicB||s.nicH?'niekto ostal bez odpovede':'zatiaľ všetko']},
 poruch:{n:'Najviac 5 porúch vozidiel',da:s=>s.por.length<260,f:s=>{const n=(s.porHist||[]).length;return[n<=5,'poruchy: '+n]}},
-vyst:{n:'Nikoho nenechaj bez zásahu',da:()=>true,f:s=>{const n=vcas(s).filter(h=>h.hot&&h.sam&&!h.z.length).length;return[n===0,n?'bez zásahu: '+n:'zatiaľ nikto']}}
+vyst:{n:'Nikoho nenechaj bez zásahu',da:()=>true,f:s=>{const n=s.bezZ();return[n===0,n?'bez zásahu: '+n:'zatiaľ nikto']}}
 };
 P.cieleStav=function(){return(this.ciele3||[]).map(k=>{const[ok,t]=CIELE[k].f(this);return{k,n:CIELE[k].n,ok,t}})};
 // ---------- krok každých 10 s
 obal('prevadzkaKrok',function(p,a){p.apply(this,a);if(!this.roz)this.mestoInit();const T=this.now,h=this.hovor;
- if(h&&!h.hot&&T>=h.do){h.hot=T;h.sam=1;h.re='Nikto sa neozval, tak som pokračoval podľa seba.';this.nicH=(this.nicH||0)+1;this.vplyv(-.2,'Vodič sa nedočkal odpovede');const v=this.voz.find(v=>v.id===h.v&&v.st!=='koniec'&&v.plan);if(v&&this.rng()<.5&&HOV[h.k].o[0][0]==='ano'&&['dvere','kontrolka','zavrat','hadka'].includes(h.k))HOV[h.k].f(this,v,'ano')}
+ if(h&&!h.hot&&T>=h.do)this.hovorSam(h);
  if(h&&h.hot&&T-h.hot>240)this.hovor=null;
  if((!h||h.hot)&&!this.bezRadia&&!this.bezHovorov&&T>this.t0+420&&T<this.t1-900&&T>=(this.hovOd||0)&&this.rng()<.02){if(this.novyHovor())this.hovOd=T+[1500,960,600][this.o.obt]}
  if(this.naslH.length)this.naslH=this.naslH.filter(x=>{if(T<x.t)return true;const v=this.voz.find(v=>v.id===x.v&&ziv(v)&&!v.stoj);if(v&&v.si>0&&v.si<v.plan.stops.length-1&&T<this.t1-600)x.k==='porucha'?this.pokazene(v):this.vytvor(x.k,v,{z:'Telefonát vodiča'});return false});
