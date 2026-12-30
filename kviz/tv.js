@@ -1,36 +1,46 @@
-// Televízor: vedie hru, meria čas, počíta body. Mobily sú k nemu pripojené priamo (WebRTC), PeerJS slúži len na spárovanie.
+// Televízor: vedie hru, meria čas, počíta body. Mobily sú k nemu pripojené priamo (WebRTC), PeerJS slúži len na spárovanie. Samotné hry sú v tv-hry.js.
 (()=>{'use strict';
-const $=id=>document.getElementById(id),es=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),P='ABCD',MAX=8,CITAJ=3000;
+const $=id=>document.getElementById(id),{es,FARBY,ODT,mono}=SP,MAX=8;
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('kviz-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kviz-'+k,JSON.stringify(v))}catch{}}};
 const mies=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const KAT=Object.keys(OTAZKY),BANKA=KAT.flatMap(k=>OTAZKY[k].map(o=>({k,ob:o[0],t:o[1],m:o.slice(2)})));
-const N=Object.assign({pocet:10,cas:20,ob:0,kat:KAT,zvuk:true},LS.get('nast',{}));
-N.kat=N.kat.filter(k=>KAT.includes(k));if(!N.kat.length)N.kat=[...KAT];
-const H=new Map();let faza='lobby',sada=[],qi=0,q=null,koniecO=0,trvanie=0,kod='',peer=null,sietOk=false,chyba='',minTik=0,konTimer=0;
+const LAHKE=['Taliansko','Francúzsko','Nemecko','Poľsko','Rakúsko','Maďarsko','Ukrajina','Česko','Japonsko','Švajčiarsko','Švédsko','Slovinsko'];
+const BANKA=Object.entries(OTAZKY).flatMap(([k,a])=>a.map(o=>({k,ob:o[0],t:o[1],id:o[1],m:o.slice(2,6),vys:o[6],o:o[7]}))).concat(VLAJKY.map(v=>({k:'Vlajky',ob:LAHKE.includes(v[0])?1:2,t:'Ktorej krajine patrí táto vlajka?',id:'vl-'+v[0],vl:v,vys:v[3],get m(){return[v[0],...mies(VLAJKY.filter(x=>x!==v).map(x=>x[0])).slice(0,3)]}})));
+const KAT=[...Object.keys(OTAZKY).slice(0,8),'Vlajky',...Object.keys(OTAZKY).slice(8)],MINI=['bludisko','pexeso','kreslenie','odhad','zorad','slovo','postreh','pocitanie'];
+const N=Object.assign({pocet:12,cas:20,ob:0,rez:'mix',kat:KAT,hry:MINI,zvuk:true},LS.get('nast2',{}));
+N.kat=N.kat.filter(k=>KAT.includes(k));if(!N.kat.length)N.kat=[...KAT];N.hry=N.hry.filter(k=>MINI.includes(k));if(!N.hry.length)N.hry=[...MINI];N.kat=[...N.kat];N.hry=[...N.hry];
+const H=new Map();let faza='lobby',plan=[],qi=0,typ='',K=null,koniecO=0,trvanie=0,zacO=0,kod='',peer=null,sietOk=false,chyba='',minTik=0,konTimer=0,pouzite=new Set(),vrecko=[],vkat=[];
 
 // ---------- zvuk
 let ac=null;const ton=(f,t=.12,o=0,g=.12)=>{if(!N.zvuk||!ac)return;const a=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+o;a.type='triangle';a.frequency.value=f;v.gain.setValueAtTime(g,s);v.gain.exponentialRampToValueAtTime(.001,s+t);a.connect(v).connect(ac.destination);a.start(s);a.stop(s+t)};
-addEventListener('pointerdown',odomkni);addEventListener('keydown',odomkni);function odomkni(){try{ac??=new AudioContext();ac.resume()}catch{}}
+const odomkni=()=>{try{ac??=new AudioContext();ac.resume()}catch{}};addEventListener('pointerdown',odomkni);addEventListener('keydown',odomkni);
+
+// ---------- výber zadaní: nič sa neopakuje, kým sa neminie celá zásoba
+const vez=(sk,pool,kl)=>{let b=LS.get('b-'+sk,[]);const cer=()=>pool.filter(o=>!b.includes(kl(o))&&!pouzite.has(sk+kl(o)));let p=cer();if(!p.length){const z=new Set(pool.map(kl));b=b.filter(x=>!z.has(x));p=cer();if(!p.length)p=pool}const o=p[Math.floor(Math.random()*p.length)];pouzite.add(sk+kl(o));LS.set('b-'+sk,[...b,kl(o)]);return o};
+const otazka=()=>{if(!vkat.length)vkat=mies(N.kat);const k=vkat.pop(),ob=N.ob||(Math.random()<.75?1:2),v=BANKA.filter(o=>o.k===k),p=v.filter(o=>o.ob===ob);return vez('otazky',p.length?p:v,o=>o.id)};
 
 // ---------- hráči
 const zoznam=()=>[...H.values()],online=()=>zoznam().filter(h=>h.on),veduci=()=>online()[0];
 const poradie=()=>{const z=zoznam().sort((a,b)=>b.body-a.body);z.forEach(h=>h.por=1+z.filter(x=>x.body>h.body).length);return z};
 const posli=(h,o)=>{try{if(h.conn&&h.conn.open)h.conn.send(o)}catch{}};
-// mobil dostane vždy celý svoj stav, takže návrat po výpadku nič nepokazí; správna odpoveď odíde až po vyhodnotení
-const stavPre=h=>{const o={t:'stav',faza,meno:h.meno,av:h.av,body:h.body,por:h.por,z:H.size,ved:veduci()===h,qi,n:sada.length,odp:h.odp};
- if(faza==='odpoved'||faza==='vysledok')o.m=q.m;if(faza==='odpoved'||faza==='citaj'){o.zost=Math.max(0,koniecO-performance.now());o.trv=trvanie}
- if(faza==='vysledok'){o.spr=q.spr;o.zisk=h.zisk;o.posl=qi===sada.length-1}return o};
+const hotovo=h=>{h.hotovo=true;ton(560,.07);posli(h,stavPre(h));kresliHracov();vsetci()};
+const HRY=TVHRY({mies,vez,hraci:zoznam,hotovo,N,otazka});
+// mobil dostane vždy celý svoj stav, takže návrat po výpadku nič nepokazí; výsledok odíde až po vyhodnotení
+const odtien=()=>K&&(faza==='uvod'||faza==='hra'||faza==='vysledok')?ODT[typ==='kviz'?K.tema:typ]:ODT.lobby;
+const stavPre=h=>{const o={t:'stav',faza,meno:h.meno,f:h.f,body:h.body,por:h.por,z:H.size,ved:veduci()===h,qi,n:plan.length,typ,hot:!!h.hotovo,zost:Math.max(0,koniecO-performance.now()),trv:trvanie,o:odtien()},G=HRY[typ];
+ if(faza==='uvod'){o.nazov=G.nazov||K.tema;o.popis=G.popisK?G.popisK(K):G.popis||'';o.kv=typ==='kviz'}
+ if(faza==='hra')o.d=G.mobil(K,h);
+ if(faza==='vysledok'){o.zisk=h.zisk;[o.nad,o.txt]=G.moje(K,h);o.posl=qi===plan.length-1}return o};
 const vsetkym=()=>{poradie();for(const h of H.values())posli(h,stavPre(h))};
-const zmenaHracov=()=>{vsetkym();kresliHracov();if(faza==='lobby')tlacidlo();if(faza==='odpoved')vsetci()};
+const zmenaHracov=()=>{vsetkym();kresliHracov();if(faza==='lobby')tlacidlo();if(faza==='hra'){if(HRY[typ].obnov)HRY[typ].obnov(K);vsetci()}};
 const cisteMeno=m=>String(m||'').replace(/\s+/g,' ').trim().slice(0,14)||'Hráč';
 
 function pripoj(conn){let h=null;
  conn.on('data',d=>{if(!d||typeof d!=='object')return;if(h){h.vid=Date.now();if(h.conn!==conn)return}
-  if(d.t==='ahoj'){const id=String(d.id||'').slice(0,40);if(!id)return;h=H.get(id);
-   if(!h){if(H.size>=MAX){conn.send({t:'plno'});return}h={id,body:0,odp:null,zisk:0,spr:0};H.set(id,h);ton(660,.1);ton(880,.15,.09)}
-   const stare=h.conn;h.conn=conn;h.on=true;h.vid=Date.now();h.meno=cisteMeno(d.meno);h.av=[...String(d.av||'🙂')].slice(0,2).join('');if(stare&&stare!==conn)stare.close();zmenaHracov()}
-  else if(!h)return;
-  else if(d.t==='odp'){if(faza==='odpoved'&&d.q===qi&&h.odp===null&&Number.isInteger(d.i)&&d.i>=0&&d.i<4&&performance.now()<koniecO+400){h.odp=d.i;h.zost=Math.max(0,koniecO-performance.now())/trvanie;ton(520,.07);posli(h,stavPre(h));kresliHracov();vsetci()}}
+  if(d.t==='ahoj'){const id=String(d.id||'').replace(/[^\w-]/g,'').slice(0,40);if(!id)return;h=H.get(id);
+   if(!h){if(H.size>=MAX){conn.send({t:'plno'});return}const f=FARBY.findIndex((_,i)=>!zoznam().some(x=>x.f===i));h={id,f,body:0,zisk:0,k:{}};H.set(id,h);ton(660,.1);ton(880,.15,.09)}
+   const stare=h.conn;h.conn=conn;h.on=true;h.vid=Date.now();h.meno=cisteMeno(d.meno);h.dieta=!!d.dieta;if(stare&&stare!==conn)stare.close();zmenaHracov()}
+  else if(!h||!H.has(h.id))return;
+  else if(d.t==='h'){const z=koniecO-performance.now();if(faza==='hra'&&d.q===qi&&!h.hotovo&&d.d&&z>-400)HRY[typ].sprava(K,h,d.d,Math.max(0,z)/trvanie,Math.round(performance.now()-zacO))}
   else if(d.t==='dalej'){if(h===veduci()&&d.faza===faza&&d.q===qi)dalej()}
   else if(d.t==='odchod')vyhod(h)});
  const prec=()=>{if(h&&h.conn===conn&&h.on){h.on=false;zmenaHracov()}};conn.on('close',prec);conn.on('error',prec)}
@@ -47,51 +57,53 @@ function miestnost(){if(typeof Peer==='undefined'){chyba='Bez internetu sa hra n
  peer.on('error',e=>{if(e.type==='unavailable-id'&&!sietOk){peer.destroy();miestnost()}else if(!sietOk){chyba='Nedarí sa pripojiť k párovacej službe. Skúšam znova...';if(faza==='lobby')kresli();const p=peer;setTimeout(()=>{if(peer===p&&!sietOk){p.destroy();miestnost()}},5000)}})}
 
 // ---------- priebeh hry
-const vyber=()=>BANKA.filter(o=>N.kat.includes(o.k)&&(!N.ob||o.ob===N.ob));
-function start(){if(!online().length)return;const v=vyber();let b=LS.get('bolo',[]),nove=v.filter(o=>!b.includes(o.t));
- // otázky sa neopakujú, kým sa neminú všetky z výberu
- if(nove.length<N.pocet){const zv=new Set(v.map(o=>o.t));b=b.filter(t=>!zv.has(t));nove=[...mies(nove),...mies(v.filter(o=>!nove.includes(o)))]}else nove=mies(nove);
- sada=mies(nove.slice(0,N.pocet));LS.set('bolo',[...b,...sada.map(o=>o.t)]);for(const h of zoznam()){if(!h.on)H.delete(h.id);h.body=0;h.zisk=0;h.spr=0}qi=-1;dalsia()}
-function dalsia(){qi++;const o=sada[qi],m=mies(o.m);q={k:o.k,t:o.t,m,spr:m.indexOf(o.m[0])};for(const h of H.values()){h.odp=null;h.zisk=0;h.zost=0}nastav('citaj',CITAJ)}
-function nastav(f,ms){clearTimeout(konTimer);faza=f;trvanie=ms||0;koniecO=performance.now()+trvanie;minTik=0;vsetkym();kresli()}
-const vsetci=()=>{const o=online();if(o.length&&o.every(h=>h.odp!==null)){clearTimeout(konTimer);const k=qi;konTimer=setTimeout(()=>{if(faza==='odpoved'&&qi===k&&online().every(h=>h.odp!==null))vyhodnot()},700)}};
-function vyhodnot(){let dobre=0;for(const h of H.values()){if(h.odp===q.spr){h.zisk=500+Math.round(h.zost*50)*10;h.body+=h.zisk;h.spr++;dobre++}else h.zisk=0}
- nastav('vysledok');if(dobre)[523,659,784].forEach((f,i)=>ton(f,.25,i*.1));else[300,220].forEach((f,i)=>ton(f,.3,i*.18))}
-function dalej(){if(faza==='lobby'||faza==='koniec'){if(faza==='koniec')doLobby();else start()}else if(faza==='vysledok'){if(qi<sada.length-1)dalsia();else{nastav('koniec');[523,659,784,1047].forEach((f,i)=>ton(f,.4,i*.14))}}}
-function doLobby(){for(const h of H.values()){h.body=0;h.zisk=0;h.odp=null}sada=[];qi=0;nastav('lobby')}
-setInterval(()=>{if(faza!=='citaj'&&faza!=='odpoved')return;const z=koniecO-performance.now();
- if(z<=0){if(faza==='citaj')nastav('odpoved',N.cas*1000);else vyhodnot();return}
- if(faza==='odpoved'){const s=Math.ceil(z/1000),c=$('cas');c.querySelector('span').textContent=s;c.querySelector('b').style.transform=`scaleX(${z/trvanie})`;c.classList.toggle('malo',s<=5);if(s<=5&&s!==minTik){minTik=s;ton(s===1?990:740,.08)}}},100);
+const dalsiaHra=()=>{const ok=x=>online().length>=(HRY[x].min||1);if(!vrecko.some(ok))vrecko=mies(N.hry);const i=vrecko.findIndex(ok);return i<0?'kviz':vrecko.splice(i,1)[0]};
+function start(){if(!online().length)return;for(const h of zoznam()){if(!h.on)H.delete(h.id);h.body=0;h.zisk=0;h.kr=0}
+ // v mixe je po dvoch otázkach jedna hra
+ plan=Array.from({length:N.pocet},(_,i)=>N.rez==='kviz'||N.rez==='mix'&&i%3<2?'kviz':'hra');pouzite=new Set();vrecko=mies(N.hry);vkat=[];qi=-1;dalsie()}
+function dalsie(){qi++;for(const h of H.values()){h.k={};h.zisk=0;h.hotovo=false}typ=plan[qi]==='kviz'?'kviz':dalsiaHra();const G=HRY[typ];K=G.priprav();K.H=G;K.cas=G.cas()*1000;nastav('uvod',typ==='kviz'?G.citanie(K):6500)}
+function nastav(f,ms){clearTimeout(konTimer);faza=f;trvanie=ms||0;zacO=performance.now();koniecO=zacO+trvanie;minTik=0;vsetkym();kresli()}
+const vsetci=()=>{if(faza!=='hra')return;const G=HRY[typ],ok=()=>{const o=online().filter(h=>!G.caka||G.caka(K,h));return o.length&&o.every(h=>h.hotovo)};if(ok()){clearTimeout(konTimer);const k=qi;konTimer=setTimeout(()=>{if(faza==='hra'&&qi===k&&ok())vyhodnot()},800)}};
+function vyhodnot(){for(const h of H.values())h.zisk=0;HRY[typ].vyhodnot(K);let d=0;for(const h of H.values()){h.body+=h.zisk;d+=h.zisk}nastav('vysledok');if(d)[523,659,784].forEach((f,i)=>ton(f,.25,i*.1));else[300,220].forEach((f,i)=>ton(f,.3,i*.18))}
+const spusti=()=>{nastav('hra',K.cas);ton(700,.15)};
+function dalej(){if(faza==='lobby')start();else if(faza==='koniec')doLobby();else if(faza==='uvod'){if(typ!=='kviz'&&performance.now()-zacO>800)spusti()}else if(faza==='vysledok'){if(qi<plan.length-1)dalsie();else{nastav('koniec');[523,659,784,1047].forEach((f,i)=>ton(f,.4,i*.14))}}}
+function doLobby(){for(const h of H.values()){h.body=0;h.zisk=0;h.hotovo=false}plan=[];qi=0;nastav('lobby')}
+setInterval(()=>{if(faza!=='uvod'&&faza!=='hra')return;const z=koniecO-performance.now();
+ if(z<=0){faza==='uvod'?spusti():vyhodnot();return}
+ if(faza==='hra'){const s=Math.ceil(z/1000);$('cas').textContent=s;$('lin').firstChild.style.transform=`scaleX(${z/trvanie})`;$('cas').className=$('lin').className='ide'+(s<=5?' malo':'');if(HRY[typ].cas2)HRY[typ].cas2(K,z);if(s<=5&&s!==minTik){minTik=s;ton(s===1?990:740,.08)}}},100);
 
 // ---------- kreslenie
-const cip=h=>`<span class="c">${es(h.av)} ${es(h.meno)}</span>`,sklon=n=>n===1?'otázka':n<5?'otázky':'otázok';
-function kresliHracov(){const L=faza==='lobby',hra=!L,z=hra?poradie():zoznam();$('ah').textContent=L?(z.length?`Hráči: ${z.length} z ${MAX}`:'Hráči'):faza==='odpoved'||faza==='citaj'?'Kto už odpovedal':'Poradie';
- $('hraci').innerHTML=z.map(h=>`<div class="hr${h.on?'':' off'}"><span class="av">${es(h.av)}</span><span class="me">${es(h.meno)}</span>${L?`<button class="mal" data-von="${es(h.id)}" aria-label="Odobrať hráča ${es(h.meno)}">✕</button>`:!h.on?'<span class="st">odpojené</span>':faza==='odpoved'||faza==='citaj'?(h.odp===null?'<span class="st">…</span>':'<span class="st ano">✓</span>'):`<span class="bo">${h.body}${faza==='vysledok'&&h.zisk?`<small>+${h.zisk}</small>`:''}</span>`}</div>`).join('')||'<p style="color:var(--tl)">Zatiaľ nikto. Stačí naskenovať QR kód mobilom.</p>'}
+function kresliHracov(){const L=faza==='lobby',z=faza==='vysledok'||faza==='koniec'?poradie():zoznam();
+ $('hraci').innerHTML=z.map(h=>`<div class="hr${h.on?'':' off'}${faza==='hra'&&h.hotovo?' ano':''}">${mono(h)}<div><b>${es(h.meno)}</b><span>${!h.on?'odpojené':L?(h.dieta?'dieťa':'dospelý'):`${h.body}${faza==='vysledok'&&h.zisk?` <em>+${h.zisk}</em>`:''}`}</span></div>${L?`<button data-von="${es(h.id)}" aria-label="Odobrať hráča ${es(h.meno)}">✕</button>`:''}</div>`).join('')||'<p class="nik">Zatiaľ nikto. Naskenuj QR kód mobilom.</p>'}
 function tlacidlo(){const b=$('start');if(b)b.disabled=!online().length}
-function kresli(){const p=$('plocha'),hra=faza!=='lobby'&&faza!=='koniec';$('koniec').hidden=!hra;$('zvuk').textContent=N.zvuk?'Zvuk zapnutý':'Zvuk vypnutý';
- $('info').innerHTML=hra?`<b>${qi+1} / ${sada.length}</b> &nbsp; ${es(q.k)}`:'<b>Gaučový kvíz</b>';
- if(faza==='lobby')lobby(p);
- else if(faza==='koniec')koniec(p);
- else{const v=faza==='vysledok',c=faza==='citaj',nik=zoznam().filter(h=>h.odp===null);
-  p.innerHTML=`${v?'<div class="cas"></div>':`<div class="cas" id="cas"><i><b></b></i><span>${N.cas}</span></div>`}<h1 class="ot${q.t.length>75?' dlha':''}">${es(q.t)}</h1><div class="mo${H.size>4?' vela':''}">${q.m.map((m,i)=>`<div class="m ${c?'skr':v?(i===q.spr?'dobra':'zla'):''}" style="--k:var(--${P[i]})"><div class="t"><span class="p">${v&&i===q.spr?'✓':P[i]}</span>${c?'':`<span>${es(m)}</span>`}</div>${v?`<div class="kto">${zoznam().filter(h=>h.odp===i).map(cip).join('')}</div>`:''}</div>`).join('')}</div><div class="nest">${v?(nik.length?'Bez odpovede: '+nik.map(cip).join(''):''):''}${v?`<button class="hl" id="dalej" style="margin-left:auto;font-size:1.2rem;padding:.45rem 1.2rem">${qi<sada.length-1?'Ďalšia otázka':'Výsledky'}</button>`:''}</div>`}
- kresliHracov()}
-function lobby(p){const n=vyber().length,vb=(k,v,t)=>`<button class="vb" data-n="${k}" data-v="${es(v)}" aria-pressed="${k==='kat'?N.kat.includes(v):N[k]===v}">${es(t)}</button>`,u=adresa()+'#'+kod;
- let qr='Pripravujem miestnosť...';if(sietOk&&typeof qrcode!=='undefined'){const g=qrcode(0,'M');g.addData(u);g.make();qr=g.createSvgTag({cellSize:4,margin:8,scalable:true})}
+function kresli(){const p=$('plocha'),v=faza==='hra'||faza==='uvod'||faza==='vysledok',G=HRY[typ];$('koniec').hidden=!v;$('zvuk').textContent=N.zvuk?'Zvuk zapnutý':'Zvuk vypnutý';document.body.classList.toggle('lobby',faza==='lobby');
+ document.documentElement.style.setProperty('--o',odtien());if(faza!=='hra'){$('lin').className='';$('cas').textContent=''}
+ $('info').textContent=v?typ==='kviz'?K.tema:G.nazov:'Gaučový kvíz';$('kroky').innerHTML=v?plan.map((t,i)=>`<i class="${t==='hra'?'h':''}${i<=qi?' b':''}"></i>`).join(''):'';
+ if(faza==='lobby')lobby(p);else if(faza==='koniec')koniec(p);
+ else if(faza==='uvod')p.innerHTML=typ==='kviz'?G.tv(K,true):HRY.uvod(G.nazov,G.popisK?G.popisK(K):G.popis);
+ else if(faza==='hra')p.innerHTML=G.tv(K,false);
+ else p.innerHTML=G.vysl(K)+`<button class="dal" id="dalej">${qi<plan.length-1?'Ďalej':'Výsledky'}</button>`;
+ if(v&&G.po&&faza!=='uvod')G.po(K);kresliHracov()}
+const vb=(k,v,t)=>`<button class="vb" data-n="${k}" data-v="${es(v)}" aria-pressed="${Array.isArray(N[k])?N[k].includes(v):N[k]===v}">${es(t)}</button>`;
+function lobby(p){const u=adresa()+'#'+kod;let qr='Pripravujem miestnosť...';if(sietOk&&typeof qrcode!=='undefined'){const g=qrcode(0,'M');g.addData(u);g.make();qr=g.createSvgTag({cellSize:4,margin:8,scalable:true})}
  const lok=/^(localhost|127\.|\[::1\])/.test(location.hostname)||location.protocol==='file:';
- p.innerHTML=`<div class="uvod"><div class="qr">${qr}</div><div><h1>Naskenuj a hraj</h1><p class="adr">${sietOk?`Alebo otvor <b>${es(adresa().replace(/^https?:\/\//,''))}</b><br>a zadaj kód <b class="kod">${kod}</b>`:'&nbsp;'}</p>
- <div class="vol"><span>Otázky</span><div>${[5,10,15,20].map(x=>vb('pocet',x,x)).join('')}</div><span>Limit</span><div>${[10,20,30].map(x=>vb('cas',x,x+' s')).join('')}</div><span>Pre koho</span><div>${vb('ob',0,'Zmiešané')}${vb('ob',1,'Deti')}${vb('ob',2,'Dospelí')}</div><span>Témy</span><div>${KAT.map(k=>vb('kat',k,k)).join('')}</div></div>
- <div class="dolu"><button class="hl" id="start">Začať hru</button>${chyba?`<span class="chyba">${es(chyba)}</span>`:lok?'<span class="chyba">Lokálna adresa: mobily ju neotvoria.</span>':n<N.pocet?`<span>Vo výbere je len ${n} ${sklon(n)}.</span>`:''}</div></div></div>`;tlacidlo()}
-function koniec(p){const z=poradie(),v=z.filter(h=>h.por===1),t=z.slice(0,3),usp=t.length>1?[t[1],t[0],t[2]].filter(Boolean):t,vys=[0,15,11.5,9.5],far=['','B','C','A'];
- p.innerHTML=`<div class="kon"><h1>${!z.length?'Koniec hry':!v[0].body?'Tentoraz bez bodov':v.length>1?'Remíza: '+v.map(h=>es(h.meno)).join(', '):'Víťazí '+es(v[0].meno)}</h1><div class="st3">${usp.map(h=>`<div style="--k:var(--${far[h.por]});min-height:${vys[h.por]}rem"><span class="av">${es(h.av)}</span><span class="n">${h.por}. ${es(h.meno)}</span><span>${h.body}</span><small>správne ${h.spr} z ${sada.length}</small></div>`).join('')}</div><div><button class="hl" id="dalej">Nová hra</button></div></div>`}
+ p.innerHTML=`<div class="uvod"><div><h1>Naskenuj a hraj</h1><p class="adr">${sietOk?`Alebo otvor <b>${es(adresa().replace(/^https?:\/\//,''))}</b> a zadaj kód <b class="kod">${kod}</b>`:'&nbsp;'}</p>
+ <div class="nas"><span>Hrať</span><div>${vb('rez','mix','Kvíz aj hry')}${vb('rez','kviz','Len kvíz')}${vb('rez','hry','Len hry')}</div><span>Dĺžka</span><div>${[6,12,18,24].map(x=>vb('pocet',x,x+' kôl')).join('')}</div><span>Otázky</span><div>${vb('ob',1,'Od 8 rokov')}${vb('ob',0,'Rodinný mix')}${vb('ob',2,'Ťažšie')}</div><span>Limit</span><div>${[15,20,30].map(x=>vb('cas',x,x+' s')).join('')}</div><span>Obsah</span><div><button class="vb" id="obsah">Témy ${N.kat.length} z ${KAT.length}, hry ${N.hry.length} z ${MINI.length}</button></div></div>
+ <div class="dolu"><button class="hl" id="start">Začať</button>${chyba?`<span class="chyba">${es(chyba)}</span>`:lok?'<span class="chyba">Lokálna adresa: mobily ju neotvoria.</span>':''}</div></div><div class="qr">${qr}</div></div>`;tlacidlo()}
+const vyber=()=>{$('vkat').innerHTML=KAT.map(k=>vb('kat',k,k)).join('');$('vhry').innerHTML=MINI.map(k=>vb('hry',k,HRY[k].nazov)).join('')};
+function koniec(p){const z=poradie(),v=z.filter(h=>h.por===1),m=Math.max(1,z.length?z[0].body:1);
+ p.innerHTML=`<div class="kon"><div><h1>${!z.length?'Koniec hry':!v[0].body?'Tentoraz bez bodov':v.length>1?'Remíza':'Víťazí '+es(v[0].meno)}</h1><button class="hl" id="dalej">Nová hra</button></div><ol>${z.map(h=>`<li class="p${h.por}" style="background:${FARBY[h.f]};width:${60+40*h.body/m}%"><span>${h.por}.</span><b>${es(h.meno)}</b><span>${h.body}</span></li>`).join('')}</ol></div>`}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.von)return vyhod(H.get(d.von));
- if(d.n){if(d.n==='kat'){const i=N.kat.indexOf(d.v);if(i<0)N.kat.push(d.v);else if(N.kat.length>1)N.kat.splice(i,1)}else N[d.n]=+d.v;LS.set('nast',N);kresli();const f=[...document.querySelectorAll('.vb')].find(x=>x.dataset.n===d.n&&x.dataset.v===d.v);if(f)f.focus({focusVisible:false});return}
- if(b.id==='start'||b.id==='dalej')dalej();
+ if(d.n){const a=N[d.n];if(Array.isArray(a)){const i=a.indexOf(d.v);if(i<0)a.push(d.v);else if(a.length>1)a.splice(i,1)}else N[d.n]=d.n==='rez'?d.v:+d.v;LS.set('nast2',N);if($('vyber').open)vyber();kresli();const f=[...document.querySelectorAll('.vb')].find(x=>x.dataset.n===d.n&&x.dataset.v===d.v);if(f)f.focus({focusVisible:false});return}
+ if(b.id==='obsah'){vyber();$('vyber').showModal()}else if(b.id==='zavri')$('vyber').close();
+ else if(b.id==='start'||b.id==='dalej')dalej();
  else if(b.id==='koniec'){if(confirm('Ukončiť hru a vrátiť sa na úvod?'))doLobby()}
- else if(b.id==='zvuk'){N.zvuk=!N.zvuk;LS.set('nast',N);b.textContent=N.zvuk?'Zvuk zapnutý':'Zvuk vypnutý'}
+ else if(b.id==='zvuk'){N.zvuk=!N.zvuk;LS.set('nast2',N);b.textContent=N.zvuk?'Zvuk zapnutý':'Zvuk vypnutý'}
  else if(b.id==='cela'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}});
-addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&!e.target.closest('button')){e.preventDefault();dalej()}});
+addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&!e.target.closest('button')&&!$('vyber').open){e.preventDefault();dalej()}});
+let mt=0;addEventListener('mousemove',()=>{document.body.classList.add('mys');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.remove('mys'),2500)});
 document.addEventListener('fullscreenchange',()=>$('cela').textContent=document.fullscreenElement?'Zmenšiť':'Celá obrazovka');
 addEventListener('beforeunload',e=>{if(H.size&&faza!=='lobby')e.preventDefault()});
 const bdi=()=>{if(navigator.wakeLock&&!document.hidden)navigator.wakeLock.request('screen').catch(()=>{})};bdi();document.addEventListener('visibilitychange',bdi);

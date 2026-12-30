@@ -4,74 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gaučový kvíz</title>
-<meta name="theme-color" content="#0d3a3f">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffc53d'/><text x='16' y='24' font-size='22' font-weight='800' text-anchor='middle' font-family='sans-serif' fill='%230a2c30'>?</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap">
-<style>
-:root{color-scheme:dark;--tma:#0a2c30;--poz:#0d3a3f;--plo:#155057;--lin:#2a6a71;--kr:#fff6e3;--tl:#a9cdc9;--A:#ff7a63;--B:#ffc53d;--C:#5cbcff;--D:#c3a5ff;--ok:#7be08f}
-*{box-sizing:border-box;min-width:0}
-/* celá obrazovka sa škáluje ako jeden obraz podľa veľkosti TV */
-html{font-size:min(1.25vw,2.222vh)}
-body{margin:0;height:100vh;overflow:hidden;background:var(--poz);color:var(--kr);font:500 1.25rem/1.3 "Bricolage Grotesque","Segoe UI",sans-serif}
-h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:.2rem solid var(--kr);outline-offset:.2rem}
-#hra{height:100vh;display:grid;grid-template:auto 1fr/1fr 21rem}
-header{grid-column:1/3;display:flex;align-items:center;gap:1.5rem;padding:1.1rem 2rem;min-height:5.4rem}
-header .info{font-size:1.4rem;color:var(--tl)}header .info b{color:var(--kr)}
-header .vpravo{margin-left:auto;display:flex;gap:.7rem;align-items:center}
-.mal{background:none;border:.12rem solid var(--lin);border-radius:.6rem;padding:.35rem .8rem;font-size:1rem}.mal:hover{background:var(--plo)}
-main{padding:.4rem 2rem 2rem;display:flex;flex-direction:column;min-height:0}
-aside{background:var(--tma);padding:1.3rem 1.3rem;border-radius:1.6rem 0 0 0;overflow:hidden}
-aside h2{font-size:1.15rem;color:var(--tl);font-weight:500;margin-bottom:.8rem}
-.hr{display:flex;align-items:center;gap:.7rem;height:3.9rem;border-bottom:.08rem solid var(--plo)}
-.hr:last-child{border:0}.hr .av{font-size:2rem;width:2.5rem;text-align:center}
-.hr .me{flex:1;font-weight:700;font-size:1.35rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hr .bo{font-weight:700;font-size:1.35rem;font-variant-numeric:tabular-nums;text-align:right;line-height:1.05}
-.hr .bo small{display:block;color:var(--ok);font-size:1rem}.hr.off{opacity:.45}
-.hr .st{font-size:1rem;color:var(--tl)}.hr .st.ano{color:var(--tma);background:var(--ok);border-radius:.4rem;padding:.1rem .5rem;font-weight:700}
-/* otázka */
-.cas{display:flex;align-items:center;gap:1.2rem;height:3.4rem}
-.cas i{flex:1;height:.9rem;border-radius:1rem;background:var(--tma);overflow:hidden}.cas i b{display:block;height:100%;background:var(--B);transform-origin:left}
-.cas span{font-size:3rem;font-weight:800;width:4rem;text-align:right;font-variant-numeric:tabular-nums}.cas.malo b{background:var(--A)}.cas.malo span{color:var(--A)}
-.ot{flex:1;display:flex;align-items:center;font-size:3.5rem;font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;padding:.6rem 0}
-.ot.dlha{font-size:2.9rem}
-.mo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.m{background:var(--k);color:var(--tma);border-radius:1.1rem;min-height:9.4rem;padding:1rem 1.2rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem;border:.35rem solid transparent}
-.m .t{display:flex;align-items:center;gap:1rem;font-size:2rem;font-weight:700;line-height:1.1}
-.m .p{flex:none;width:3.2rem;height:3.2rem;border-radius:.8rem;background:var(--tma);color:var(--k);display:grid;place-items:center;font-weight:800;font-size:2rem}
-.m.skr{background:var(--plo);color:transparent}.m.skr .p{color:var(--tl)}
-.m.zla{background:var(--plo);color:var(--tl)}.m.zla .p{color:var(--tl)}
-.m.dobra{background:var(--ok);border-color:var(--kr)}.m.dobra .p{color:var(--ok)}
-.kto{display:flex;flex-wrap:wrap;gap:.4rem;min-height:2.3rem}
-.c{background:var(--kr);color:var(--tma);border-radius:.6rem;padding:.15rem .6rem;font-weight:700;font-size:1.2rem;display:inline-flex;gap:.35rem;align-items:center;white-space:nowrap}
-.vela .c{font-size:.95rem}.vela .kto{min-height:1.8rem}
-.nest{min-height:3rem;flex-wrap:wrap;display:flex;align-items:center;gap:.5rem;color:var(--tl)}
-/* úvod */
-.uvod{display:grid;grid-template-columns:25rem 1fr;gap:3rem;flex:1;align-items:center}
-.qr{background:#fff;border-radius:1.4rem;padding:.8rem;width:25rem;height:25rem;display:grid;place-items:center;color:#0a2c30;text-align:center}.qr svg{width:100%;height:100%;display:block}
-.uvod h1{font-size:3.7rem;line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:.8rem}
-.adr{color:var(--tl);margin-bottom:1.6rem}.adr b{color:var(--kr)}.adr .kod{color:var(--B);font-size:1.7rem;letter-spacing:.12em}
-.vol{display:grid;grid-template-columns:7rem 1fr;gap:.75rem 1rem;align-items:start}.vol>span{color:var(--tl);padding-top:.3rem}
-.vol div{display:flex;flex-wrap:wrap;gap:.4rem}
-.vb{background:var(--plo);border:0;border-radius:.6rem;padding:.35rem .85rem;font-size:1.15rem}.vb:hover{background:var(--lin)}.vb[aria-pressed=true]{background:var(--kr);color:var(--tma);font-weight:700}
-.hl{background:var(--B);color:var(--tma);border:0;border-radius:.9rem;font-weight:800;font-size:1.7rem;padding:.7rem 1.8rem;white-space:nowrap}.hl:hover{background:#ffd566}.hl:disabled{background:var(--plo);color:var(--tl);cursor:default}
-.dolu{display:flex;align-items:center;gap:1.2rem;margin-top:1.5rem}
-.chyba{color:var(--tma);background:var(--A);border-radius:.6rem;padding:.5rem .9rem;font-weight:700}
-/* koniec */
-.kon{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2rem}.kon h1{font-size:4.4rem;line-height:1.02;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
-.st3{display:flex;align-items:flex-end;gap:1rem}.st3 div{flex:1;max-width:16rem;border-radius:1rem 1rem 0 0;background:var(--k);color:var(--tma);text-align:center;padding:1rem .8rem;display:flex;flex-direction:column;font-weight:700;font-size:1.5rem;line-height:1.2}
-.st3 .av{font-size:4rem;line-height:1.2}.st3 .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st3 small{font-weight:500;font-size:1.15rem}
-#mob{display:none}
-@media (max-width:700px) and (orientation:portrait){html{font-size:16px}#hra{display:none}#mob{display:grid;place-content:center;gap:1rem;height:100vh;padding:1.5rem;font-size:1.2rem}#mob a{background:var(--B);color:var(--tma);font-weight:800;padding:1rem;border-radius:.9rem;text-align:center;text-decoration:none}}
-@media (prefers-reduced-motion:no-preference){.m.dobra{animation:p .35s ease-out}@keyframes p{0%{transform:scale(.96)}60%{transform:scale(1.02)}}}
-</style>
+<meta name="theme-color" content="#1d1a3a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23fff'/><text x='16' y='24' font-size='22' font-weight='800' text-anchor='middle' font-family='sans-serif' fill='%2317131f'>?</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="tv.css?v=3">
 </head>
 <body>
-<div id="hra"><header><div class="info" id="info"></div><div class="vpravo"><button class="mal" id="koniec" hidden>Ukončiť hru</button><button class="mal" id="zvuk"></button><button class="mal" id="cela">Celá obrazovka</button></div></header><main id="plocha"></main><aside><h2 id="ah"></h2><div id="hraci"></div></aside></div>
+<div id="lin"><i></i></div>
+<div id="hra"><header><b id="info"></b><div id="kroky"></div><span id="cas"></span></header><main id="plocha"></main><footer><div id="hraci"></div></footer></div>
+<nav id="menu"><button id="koniec" hidden>Ukončiť hru</button><button id="zvuk"></button><button id="cela">Celá obrazovka</button></nav>
+<dialog id="vyber"><h2>Témy otázok</h2><div class="vol" id="vkat"></div><h2>Hry</h2><div class="vol" id="vhry"></div><button class="hl" id="zavri">Hotovo</button></dialog>
 <div id="mob"><p>Toto je obrazovka pre televízor. Otvor ju na notebooku.</p><a href="hrac.html">Chcem hrať na mobile</a></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=" crossorigin="anonymous"></script>
-<script src="otazky.js"></script>
-<script src="tv.js"></script>
+<script src="spolocne.js?v=3"></script><script src="fotky.js?v=3"></script><script src="otazky.js?v=3"></script><script src="ulohy.js?v=3"></script><script src="obrazky.js?v=3"></script><script src="tv-hry.js?v=3"></script><script src="tv.js?v=3"></script>
 </body>
 </html>
