@@ -81,4 +81,17 @@ P.vylKrok=function(){const T=this.now;zdrzX(this);vratRychle(this);for(const x o
 obal('prevadzkaKrok',function(p,a){p.apply(this,a);this.vylKrok()});
 obal('zaver',function(p,a){for(const V of this.vylky())if(!V.kon){V.hot=V.hot||this.now;uzavri(this,V)}return p.apply(this,a)});
 P.vylSpolu=function(){const T=this.vylS;return T&&T.sp>=40?T:null};
+// ---------- zaseknutý kruh: električky na slučke koľají čakajú jedna na druhú dokola a samy by sa nepohli
+// v.plaz = koľko minút po sebe prešlo vozidlo menej než 30 m; kruh sa totiž môže aj plaziť po centimetroch
+P.plazenie=function(){for(const v of this.voz){const d=v.st==='ide'&&v.plan?v.plan.cum.at(-1):-1;v.plaz=d>=0&&v.d60===d&&v.s-v.s60<30?(v.plaz||0)+1:0;v.d60=d;v.s60=v.s}};
+P.kruhy=function(){const M=new Map();for(const v of this.voz)if(v.za&&v.st==='ide'&&v.plaz)M.set(v.id,v);const hot=new Set();
+ for(const v of M.values()){const C=[];let w=v;while(w&&!hot.has(w.id)){hot.add(w.id);C.push(w);w=M.get(w.za)}const i=w?C.indexOf(w):-1;if(i<0)continue;const K=C.slice(i);for(const q of K)q.kruh=this.now+60;
+  if(this.now-(this.kruhT||-1e9)>600){const q=K[0];let naj=null,b=1e9;for(const s of q.plan.stops){const a=D.stan[s.st],e=Math.hypot(a[1]-q.x,a[2]-q.y);if(e<b){b=e;naj=a[0]}}this.zapis('Električky pri zastávke '+naj+' si navzájom zablokovali cestu ('+K.length+' voz.). Vodiči ich postupne púšťajú.','zle',{voz:q.id})}this.kruhT=this.now}};
+// poistka: prekážka po skončenej udalosti nesmie nikoho držať
+P.sirota=function(){const Z=new Set(this.ud.filter(u=>u.stav!=='hotovo').map(u=>u.id)),X=new Set();for(const a of this.obs.values())for(const o of a)if(typeof o.id==='number'&&o.id>0&&o.v===0&&!Z.has(o.id))X.add(o.id);for(const o of this.obl)if(typeof o.id==='number'&&o.v===0&&!Z.has(o.id))X.add(o.id);for(const i of X)this.zrusPrek(i);for(const v of this.voz)if(v.stoj&&!Z.has(v.stoj))v.stoj=0};
+// kolóny: skupiny stojacich vozidiel podľa toho, ktoré stojí na začiatku a prečo
+P.kolony=function(){const M=new Map(this.voz.map(v=>[v.id,v])),G=new Map();for(const v of this.voz){if(v.st!=='ide'||!(v.blokOd&&this.now-v.blokOd>=120||v.plaz>1))continue;const C=new Set();let w=v;while(w.za&&!C.has(w.id)){C.add(w.id);const x=M.get(w.za);if(!x)break;w=x}const kr=C.has(w.id),k=kr?Math.min(...C):w.id;let g=G.get(k);if(!g)G.set(k,g={w,kruh:kr,V:[]});g.V.push(v)}
+ // čelá pri tej istej udalosti patria k sebe
+ const R=new Map();for(const g of G.values()){g.u=g.kruh?null:this.udPred(g.w)||null;const k=g.u?'u'+g.u.id:g.w.blok===-1?'vyl':'w'+g.w.id,q=R.get(k);if(q)q.V.push(...g.V);else R.set(k,g)}return[...R.values()].filter(g=>g.V.length>2).sort((a,b)=>b.V.length-a.V.length)};
+obal('krok',function(p,a){const r=p.apply(this,a);if(this.now%60===0)this.plazenie();if(this.now%10===0){this.sirota();this.kruhy()}return r});
 })(typeof window!=='undefined'?window:globalThis);
