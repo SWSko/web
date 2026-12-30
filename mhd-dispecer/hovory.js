@@ -100,15 +100,15 @@ vozik:{vh:2.4,da:(s,v)=>v.n>2,s:[['Na zastávke čaká pán na vozíku a plošin
  dal:['Nech počká na ďalší spoj',['R','Povedal, že je na to zvyknutý. To ma mrzí.|c-3 v-3|viral:.3:5-15'],['r','Čaká už na tretí spoj. Volá mu známy z novín.|c-6 x10 v-3|novinar:.7:5-15']],
  taxi:['Pošlem mu taxi na náš účet',[1,'Pán bol prekvapený a poďakoval.|c4 e35 v1|pochvala:.3:8-20']]}},
 mimo:{vh:1.8,da:(s,v)=>v.n>4&&v.si>1,s:[['Mladá žena ma prosí zastaviť mimo zastávky, vraj ju niekto sleduje.',.9],['Pán chce vystúpiť priamo pred svojou bránou, vraj ho bolia nohy.',.1]],o:{
- ano:['Zastav jej, kde je svetlo',['r','Vystúpila pri otvorenom obchode a ten druhý ostal dnu.|d1 c5 v3|pochvala:.5:8-20'],['R','Teraz chcú traja ďalší ku svojej bráne.|d2 c-2']],
+ ano:['Zastav na bezpečnom mieste',['r','Vystúpila pri otvorenom obchode a ten druhý ostal dnu.|d1 c5 v3|pochvala:.5:8-20'],['R','Teraz chcú traja ďalší ku svojej bráne.|d2 c-2']],
  nie:['Len na zastávke',['R','Zamrmlal a sadol si.|v1'],['r','Vystúpila na zastávke a on za ňou.|c-6 x8 v-5|viral:.7:4-12;novinar:.4:10-20']],
- pol:['Ostaň s ňou vpredu, volám políciu',['r','Hliadka čakala na zastávke. Ten muž je u nich.|c5 m3 v5|pochvala:.5:8-20'],['R','Kvôli bolavým nohám? Hliadka sa nesmiala.|m-7 c-1']]}},
+ pol:['Nech ostane vpredu, volám políciu',['r','Hliadka čakala na zastávke. Ten muž je u nich.|c5 m3 v5|pochvala:.5:8-20'],['R','Kvôli bolavým nohám? Hliadka sa nesmiala.|m-7 c-1']]}},
 revizor:{vh:2,da:(s,v)=>v.n>10,s:[['Revízori chcú, aby vozidlo stálo, kým príde polícia. Ide o jeden lístok.',.25],['Revízorom ušiel chlap, ktorý jedného z nich udrel. Je ešte vnútri.',.95]],o:{
  stoj:['Zavri dvere a čakaj na políciu',['r','Polícia ho zobrala. Revízor je v poriadku.|d6 v5 m3 c1'],['R','Osemdesiat ľudí mešká kvôli jednému lístku.|d6 c-6 v-2|viral:.45:4-12']],
  jed:['Jazdi, vybavia to na zastávke',['R','Vystúpili spolu a hádajú sa vonku.|c2 v1'],['r','Rozrazil dvere a ušiel.|v-6 m-3 c-2 t-2|ucho:.6:6-16']]}},
-hudba:{vh:1.6,da:(s,v)=>v.n>18,s:[['Fanúšikovia spievajú a skáču, vozidlo sa hojdá.',.7],['Zbor dôchodcov nacvičuje koledy na celé vozidlo.',.05]],o:{
+hudba:{vh:1.6,da:(s,v)=>v.n>18,s:[['Fanúšikovia spievajú a skáču, vozidlo sa hojdá.',.7],['Dôchodcovia vzadu nahlas spievajú, zatiaľ to nikomu neprekáža.',.05]],o:{
  nechaj:['Nechaj ich spievať',['R','Pridali sa aj ostatní. Mám zimomriavky.|c4 v3 x-4|pochvala:.35:5-15'],['r','Práve odpadla lišta zo stropu.|t-4 c-2 v-2|u.okno:.45:2-8']],
- ticho:['Vyzvi ich, nech prestanú',['r','Sadli si a len pískajú.|c1 v1'],['R','Pani zborovedúca sa urazila.|c-3']],
+ ticho:['Vyzvi ich, nech prestanú',['r','Sadli si a len pískajú.|c1 v1'],['R','Prestali a urazili sa. Vraj nikomu neprekážali.|c-3']],
  stop:['Zastav, kým sa neupokoja',['r','Po troch minútach pochopili.|d3 c-1 v3'],['R','Vozidlo na nás pozerá ako na bláznov.|d3 c-4']]}},
 tuk:{vh:2,da:(s,v)=>v.ev.T.m>0,s:[['Pri rozjazde mi zrkadlo ťuklo do auta. Škrabanec, vodič auta je pokojný.',.2],['Ťukli sme sa zrkadlami a vodič auta mi stojí pred vozidlom a kričí.',.8]],o:{
  pap:['Spíšte to a pokračuj',['R','Dve minúty, podpis a hotovo.|d2 v2 e30'],['r','Nechce podpísať nič, stojíme.|d5 v-2|pokuta:.4:12-30']],
@@ -128,7 +128,7 @@ nafta:{vh:2,da:(s,v)=>v.ev.T.m===2&&!/elek|vodík/i.test(v.ev.T.n||''),s:[['Svie
  vym:['Technik ti dovezie kanister',[1,'Dvadsať litrov do večera stačí.|T v3 e60']]}},
 video:{vh:1.8,da:(s,v)=>v.n>6,s:[['Mladík nakrúca mňa aj prístrojovú dosku a komentuje to naživo.',.6],['Dievča nakrúca video o tom, ako sa jazdí v kabíne. Pýta sa na povolenie.',.1]],o:{
  ano:['Usmej sa a jazdi',['R','Video má tisíc srdiečok.|c3 v2 x-6|pochvala:.4:6-16'],['r','Číta mi komentáre nahlas.|v-3 x5|brzda:.2:2-8']],
- nie:['Popros ho, nech prestane',['r','Prestal, ale hovorí, že má na to právo.|v2 x3'],['R','Bola sklamaná.|c-2']],
+ nie:['Popros o koniec nakrúcania',['r','Prestal, ale hovorí, že má na to právo.|v2 x3'],['R','Bola sklamaná.|c-2']],
  von:['Nech vystúpi',['r','Vystúpil a nakrúca ďalej zvonku.|v3 c-2 x8|viral:.6:3-10'],['R','Vysadiť ju za úsmev do kamery?|c-6 x12|viral:.8:3-10;novinar:.4:8-18']]}},
 strecha:{vh:3.5,da:s=>s.pocasie==='dazd',s:[['Cez strop mi kvapká na sedadlá.',.3],['Voda tečie po stene priamo k elektrike.',.95]],o:{
  ano:['Presaď ľudí a pokračuj',['R','Máme v rade voľných šesť sedadiel. Mokrých.|c-1'],['r','Práve zablikali všetky svetlá.|v-4 t-4|u.dym:.4:3-9;porucha:.5:3-10']],
@@ -141,9 +141,9 @@ bezci:{vh:2,da:(s,v)=>v.mesk>90&&v.n>6,s:[['Meškám a ľudia mi vravia, že im 
 nadcas:{vh:1.6,s:[['Počuť, že večer chýba človek. Môžem si to zobrať, ak mi dáte zajtra voľno.',.2],['Zoberiem si aj večer, ale jazdím už desiatu hodinu.',.9]],o:{
  ano:['Dohodnuté, ďakujem',['R','Dohodnuté.|L v4'],['r','Dobre. Kávu mám.|L v1|unava:.6:5-15;pokuta:.3:15-35']],
  nie:['Ďakujem, ale choď si oddýchnuť',['r','Asi máte pravdu.|v5'],['R','Ako chcete, ponuka bola.|v-2']]}},
-jedlo:{vh:1.6,da:(s,v)=>v.n>5,s:[['Niekto si vzadu otvoril rybu s cibuľou. Ľudia vystupujú aj predčasne.',.6],['Dieťa rozlialo kakao cez dve sedadlá.',.3]],o:{
- rozh:['Popros o ohľad cez rozhlas',['R','Mama všetko utrela.|c2 v1'],['r','Dojedol a zapýtal si servítku.|c-1']],
- zast:['Zastav a vyvetraj',['r','Dýcha sa hneď lepšie.|d2 c2'],['R','Vetráme kakao.|d2 c-2']],
+jedlo:{vh:1.6,da:(s,v)=>v.n>5,s:[['Niekto si vzadu otvoril rybu s cibuľou. Ľudia vystupujú aj predčasne.',.6],['Niekto si vzadu rozbalil kebab, trochu ho cítiť.',.3]],o:{
+ rozh:['Popros o ohľad cez rozhlas',['R','Ospravedlnil sa a odložil ho.|c2 v1'],['r','Dojedol a zapýtal si servítku.|c-1']],
+ zast:['Zastav a vyvetraj',['r','Dýcha sa hneď lepšie.|d2 c2'],['R','Kým vetráme, ľudia nadávajú na meškanie.|d2 c-2']],
  nic:['To vydržíte',['R','Vydržíme.|v0'],['r','Štyria prestúpili na zadné vozidlo.|c-3 v-2']]}},
 par:{vh:2,da:(s,v)=>s.linky[v.li].st.dep>12,s:[['Na konečnej nemám kde stáť, blokujú ju zásobovacie autá.',.6],['Na konečnej stojí jedno auto s blikačkami, vraj hneď odíde.',.2]],o:{
  pol:['Volám mestskú políciu',['r','Tri papuče a máme konečnú späť.|m-1 v3 c1'],['R','Odišiel skôr, než prišla hliadka.|m-5']],
@@ -164,27 +164,27 @@ odbory:{kto:'Zástupca vodičov',vh:.3,s:[['Ľudia sa sťažujú, že ich dispe�
  sluz:['Sľúbiť prestávky a dodržať ich',[1,'Dobre, odkážem to ďalej.|v14 c-1']],
  pen:['Ponúknuť odmenu za dnešok',['R','To sa bude počúvať dobre.|v12 e200'],['r','Peniaze vezmú, ale ide im o slušnosť.|v7 e200']],
  nie:['Teraz na to nie je čas',['R','Vyriadim. Nepoteší ich to.|v-6'],['r','Tak si dnes hľadajte náhradníkov sami.|v-14 l l|chor:.8:4-15']]}},
-policajt:{kto:'Operačné stredisko polície',vh:.3,s:[['Dnes nás voláte ku každej maličkosti. Hliadky chýbajú inde.',.8],['Potrebujeme prejazd pre kolónu vozidiel. Podržíte električky na dve minúty?',.2]],o:{
- osp:['Ospravedlniť sa a dohodnúť pravidlá',['r','Dobre, platí. Volajte k vážnym veciam.|m16'],['R','Ďakujeme, tak na tom budeme robiť spolu.|m8']],
- ano:['Vyhovieť im hneď',['R','Vďaka, máte to u nás.|m12 c-2|pomocP:.6:10-25'],['r','Slovo platí, ale nabudúce zvážte, kedy voláte.|m7']],
- nie:['Cestujúci majú prednosť',['R','Zapamätáme si to.|m-10 c2'],['r','Tak sa nečudujte, keď prídeme neskôr.|m-14']]}},
-dielna:{kto:'Majster z dielne',vh:.4,s:[['Tri vozidlá na linkách mali byť včera v servise. Ručím len za to, že sa vypnú samy.',.9],['Môžem dnes prezrieť dve vozidlá, ak mi ich pošlete.',.4]],o:{
+policajt:{kto:'Operačné stredisko polície',vh:.3,s:[['Dnes nás voláte ku každej maličkosti. Hliadky chýbajú inde.',.8],['Od vás dnes prichádza dosť hlásení. Zatiaľ to stíhame, ale ako to bude ďalej?',.2]],o:{
+ osp:['Sľúbiť, že budeme volať len k vážnym veciam',['r','Dobre, platí. Volajte k vážnym veciam.|m16'],['R','Ďakujeme, tak na tom budeme robiť spolu.|m8']],
+ ano:['Ponúknuť im pomoc našich dispečerov',['R','Vďaka, máte to u nás.|m12 c-2|pomocP:.6:10-25'],['r','Pomoc berieme, ale nabudúce zvážte, kedy voláte.|m7']],
+ nie:['Odmietnuť, budeme volať vždy',['R','Zapamätáme si to.|m-10 c2'],['r','Tak sa nečudujte, keď prídeme neskôr.|m-14']]}},
+dielna:{kto:'Majster z dielne',vh:.4,s:[['Tri vozidlá na linkách mali byť včera v servise. Každú chvíľu sa môžu pokaziť.',.9],['Môžem dnes prezrieť dve vozidlá, ak mi ich pošlete.',.4]],o:{
  pos:['Pošli mechanika na konečné',[1,'Dobre, obíde ich jedného po druhom.|t12 e180 v2']],
  ano:['Vydržia do večera',['R','Uvidíme.|t-3'],['r','Vaše slovo si zapisujem.|t-10|porucha:.9:4-12;porucha:.6:12-26']],
  noc:['V noci ich zober všetky',['R','V noci mám dvoch ľudí, ale stihnem to.|t5'],['r','Do noci je ďaleko.|t2|porucha:.55:8-22']]}},
-starosta:{kto:'Starosta mestskej časti',vh:.7,s:[['Ľudia mi píšu, že u nás stoja na zastávke a nič nejde. Je to pravda?',.6],['Máme dnes slávnosť. Dalo by sa pridať pár spojov?',.35]],o:{
- pravda:['Priznať problém a povedať odhad',['r','Dám to ľuďom vedieť. Vďaka za rovinu.|c4 m5'],['R','Aha, tak u vás je všetko v poriadku. Dobre.|c1 m2']],
- slub:['Sľúbiť, že sa to hneď zlepší',['R','Výborne, počítam s tým.|m5 c1'],['r','Zverejnil som váš sľub.|m3 c2|nesplnene:.7:10-25']],
+starosta:{kto:'Starosta mestskej časti',vh:.7,s:[['Ľudia mi píšu, že u nás stoja na zastávke a nič nejde. Je to pravda?',.6],['Ľudia sa ma pýtajú, či u nás dnes spoje jazdia načas. Čo im mám povedať?',.35]],o:{
+ pravda:['Povedať pravdu aj s odhadom',['r','Dám to ľuďom vedieť. Vďaka za rovinu.|c4 m5'],['R','Aha, tak u vás je všetko v poriadku. Dobre.|c1 m2']],
+ slub:['Sľúbiť, že všetko pôjde načas',['R','Výborne, počítam s tým.|m5 c1'],['r','Zverejnil som váš sľub.|m3 c2|nesplnene:.7:10-25']],
  odm:['Poslať ho na zákaznícku linku',['R','Tam som už bol dvadsiaty v poradí.|m-6'],['r','Aj toto zverejním.|m-9 c-3 x8']]}},
-skola:{kto:'Riaditeľka školy',vh:.7,s:[['O pol hodiny ideme so 120 deťmi do divadla. Zmestíme sa?',.75],['Trieda ide na plaváreň, 24 detí. Len dávam vedieť.',.1]],o:{
+skola:{kto:'Riaditeľka školy',vh:.7,s:[['O pol hodiny ideme so 120 deťmi do divadla. Zmestíme sa?',.75],['Trieda ide na plaváreň, 24 detí. Zmestíme sa do jedného spoja?',.1]],o:{
  pos:['Pripraviť pre nich miesto navyše',['r','Úžasné, deti sú nadšené.|c5 e150 m3|pochvala:.6:10-25'],['R','To ste nemuseli, ale ďakujeme.|c2 e150']],
  roz:['Poprosiť, nech sa rozdelia',['r','Dobre, pôjdeme v troch skupinách.|c3 m1'],['R','Dvadsaťštyri detí na tri skupiny? No dobre.|c-1']],
  ano:['Nech prídu, zmestia sa',['R','Ďakujem, tešíme sa.|c2'],['r','Super, ideme na zastávku!|c1|deti:.8:12-25']]}},
 kolegaD:{kto:'Dispečer nočnej zmeny',vh:.6,s:[['Chýba mi na večer jeden vodič. Pustíš mi niekoho zo svojich?',.5],['Mám navyše jedného vodiča, nehodí sa ti?',.1]],o:{
- ano:['Pomôžeme si',['r','Zachránilo ma to. Nabudúce som na rade ja.|l v4 m2'],['R','Posielam ho k tebe.|L v3']],
- nie:['Dnes to nejde',['r','Dobre, nočná linka teda pôjde s dierou.|v-4 c-1'],['R','Ako chceš, ostane doma.|v0']]}},
-stratene:{kto:'Zákaznícka linka',vh:.6,s:[['Máme tu dvadsať hovorov o tom istom spoji. Čo máme ľuďom hovoriť?',.6],['Pani chce vedieť meno vodiča, ktorý jej pomohol.',.05]],o:{
- pres:['Dať im presné informácie',['r','Konečne vieme, čo povedať.|c5'],['R','Pošleme mu od nej poďakovanie.|v5 c2']],
+ ano:['Áno, dohodnuté',['r','Zachránilo ma to. Nabudúce som na rade ja.|l v4 m2'],['R','Posielam ho k tebe.|L v3']],
+ nie:['Nie, dnes sa to nehodí',['r','Dobre, nočná linka teda pôjde s dierou.|v-4 c-1'],['R','Ako chceš, ostane doma.|v0']]}},
+stratene:{kto:'Zákaznícka linka',vh:.6,s:[['Máme tu dvadsať hovorov o tom istom spoji. Čo máme ľuďom hovoriť?',.6],['Pár ľudí sa pýta, či dnes jazdia všetky linky. Čo im máme povedať?',.05]],o:{
+ pres:['Dať im presné informácie',['r','Konečne vieme, čo povedať.|c5'],['R','To im stačilo, ďakujeme.|c3']],
  vseo:['Povedať, že sa na tom pracuje',['R','Dobre.|c-1'],['r','To už hovoríme hodinu.|c-4 x4']],
  zav:['Nech volajú neskôr',[1,'Ako poviete.|c-5 x6|viral:.35:4-12']]}},
 sponzor:{kto:'Televízia',vh:.4,s:[['Radi by sme nakrútili pol dňa vo vašej električke. Môžeme zajtra?',.2],['Nakrúcame reláciu o najhorších zastávkach v meste. Zapojíte sa?',.8]],o:{
