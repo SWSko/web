@@ -47,7 +47,7 @@ P.podrzPripoj=function(id,ano){const p=(this.prip||[]).find(p=>p.id===id),w=p&&t
 P.cakajPripoj=function(v){const c=v.cakaj;if(!c||v.plan.stops[v.si]?.st!==c.st)return false;const a=this.voz.find(x=>x.id===c.v),i=a&&a.plan?a.plan.stops.findIndex(q=>q.st===c.st):-1,pris=!a||a.st==='koniec'||i<0||a.si>i||a.si===i&&a.st==='zast'&&this.now>=a.until-4;if(pris||this.now>=c.max){v.cakaj=null;return false}return true};
 // ---------- rady: prečo vozidlo alebo linka mešká a čo s tým
 P.obsLinky=function(li){let n=0,k=0;for(const v of this.voz)if(v.li===li&&ziv(v)){n+=v.n;k+=v.ev.T.kap}return k?n/k:0};
-P.udPred=function(v){return this.ud.find(u=>u.stav!=='hotovo'&&(u.v===v.id||u.id===v.stoj||u.id===v.blok||u.v&&v.blok===-u.v))};
+P.udPred=function(v){return v.stoj&&this.ud.find(u=>u.stav!=='hotovo'&&u.id===v.stoj)||this.ud.find(u=>u.stav!=='hotovo'&&(u.v===v.id||u.id===v.stoj||u.id===v.blok||u.v&&v.blok===-u.v))};
 P.dohanaj=function(V){let n=0;for(const v of V)if(ziv(v)&&!(v.dobehni>this.now)){v.dobehni=this.now+900;n++}if(n){this.vplyv(.1,'Vozidlá doháňajú meškanie','doh'+V[0].li);this.zapis(V.length>1?'Linka '+this.linky[V[0].li].n+': '+n+' vozidiel doháňa meškanie.':this.meno(V[0])+' doháňa meškanie.','akcia')}return n};
 // cena obchádzky vopred: vyskúša ju na kópii vozidla; null = obchádzka neexistuje
 P.cenaObch=function(v){if(!v||!v.plan)return null;const k=v.id+'|'+v.blok+'|'+v.si,C=this.cenM();if(C.has(k))return C.get(k);let vyn=0,lud=0,r=null;const w={...v,pax:new Map(v.pax),plan:{...v.plan}};this.hodnot=(a,n)=>{lud+=n};try{if(this.obchadzka(w,true)===true)r=1}finally{delete this.hodnot}
@@ -56,7 +56,7 @@ P.cenM=function(){const m=this.now/60|0;if(!this.cenC||this.cenC.m!==m)Object.de
 // obchádzka pre linky: prvé vozidlo, ktoré má prekážku pred sebou a ešte ju vie obísť
 P.cenaObchL=function(L){const k='L'+[...L].join(),C=this.cenM();if(C.has(k))return C.get(k);let r=null,n=0;for(const v of this.voz){if(!L.has(v.li)||!ziv(v)||v.obch||this.preSebou(v,1e9)==null)continue;r=this.cenaObch(v);if(r||++n>5)break}C.set(k,r);return r};
 P.poradVoz=function(v){const R=[],m=v.mesk/60,u=this.udPred(v),st=v.blokOd&&this.now-v.blokOd>45,l=this.linky[v.li];let d='';
- if(u&&(u.v===v.id||st)){d=u.v===v.id?u.n+'.':'Stojí, pred ním je '+u.n.toLowerCase()+'.';R.push({k:'ud',x:u.id,n:u.stav==='riesi'?'Pozrieť zásah':'Vyriešiť: '+u.n,p:u.riesi?'hotovo asi o '+hm(u.riesi.kon):'potom sa pohne'});const ob=u.v!==v.id&&!v.obch&&!(u.riesi&&u.riesi.kon-this.now<240)&&this.cenaObch(v);if(ob)R.push({k:'obch',n:'Obísť prekážku',p:ob.txt})}
+ if(u&&(u.v===v.id||st||v.stoj===u.id)){const dr=v.stoj===u.id;d=dr?(u.k==='vodici'?'Vodič neprišiel do služby, vozidlo nemá kto odviezť.':u.n+'. Vozidlo stojí, kým sa to nevyrieši.'):u.v===v.id?u.n+'.':'Stojí, pred ním je '+u.n.toLowerCase()+'.';R.push({k:'ud',x:u.id,n:u.stav==='riesi'?'Pozrieť zásah':'Vyriešiť: '+u.n,p:u.riesi?'hotovo asi o '+hm(u.riesi.kon):'potom sa pohne'});const ob=!dr&&u.v!==v.id&&!v.obch&&!(u.riesi&&u.riesi.kon-this.now<240)&&this.cenaObch(v);if(ob)R.push({k:'obch',n:'Obísť prekážku',p:ob.txt})}
  else if(v.blok===-1){d='Stojí pred výlukou.';const ob=this.cenaObch(v);if(ob)R.push({k:'obch',n:'Obísť výluku',p:ob.txt})}
  else if(st)d='Stojí v kolóne za iným vozidlom.';{const z=m>=3&&this.preco(v);if(z)d+=(d?' ':'')+'Stratilo: '+z+'.'}
  if(m>=3&&v.st!=='porucha'&&!v.presun&&!v.otoc&&!st){if(!(v.dobehni>this.now))R.push({k:'doh',n:'Doháňať meškanie',p:'15 min rýchlejšie, vyššie riziko poruchy'})}
