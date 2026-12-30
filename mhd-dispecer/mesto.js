@@ -86,7 +86,7 @@ P.vypravVsetky=function(lim){let n=0;for(const p of this.por.slice().sort((a,b)=
 // ---------- ciele zmeny
 const vcas=s=>(s.udH||[]).filter(h=>U[h.k]&&U[h.k].v.length),re=h=>h.z.length?h.z[0][0]-h.t0:null,nez=s=>s.linky.reduce((a,l)=>a+(l.st.nezr||0),0);
 const CIELE=G.CIELE={
-nezr:{n:'Vynechaj najviac pár spojov',da:s=>s.o.typ!=='noc',f:s=>{const n=nez(s),m=Math.ceil(s.por.length*.06);return[n<=m,'vynechané '+n+', povolených '+m]}},
+nezr:{n:'Vynechaj najviac pár spojov',da:s=>s.o.typ!=='noc',f:s=>{const n=nez(s),m=Math.ceil(s.por.length*.06);return[n<=m,'vynechané '+n+', povolených '+m+(!s.fin&&s.hrozi().n?', hrozí '+s.hrozi().n:'')]}},
 rychlo:{n:'Rozhodni každú udalosť do 5 minút',da:()=>true,f:s=>{const n=vcas(s).filter(h=>{const r=re(h);return r==null?(h.hot||s.now)-h.t0>300:r>300}).length;return[n===0,n?'neskoro: '+n:'zatiaľ všetky']}},
 presne:{n:'Presnosť aspoň 90 %',da:s=>s.pocasie!=='sneh',f:s=>{const x=s.ziva().toc;return[x>=90,Math.floor(x)+' %']}},
 spok:{n:'Spokojnosť aspoň 93 %',da:()=>true,f:s=>{const x=s.spokojnost();return[x>=93,Math.floor(x)+' %']}},

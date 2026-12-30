@@ -58,6 +58,23 @@ obal('rada',function(p,a){if(a[0]==='sem'){const m=a[3]!=null&&a[3]!==''?+a[3]:(
 // ---------- plné vozidlá: kde a kedy ľudia nastupovali do natlačeného vozidla alebo ostali stáť
 P.plneZaz=function(li,st,v,pl,z,w){const l=this.linky[li],M=l.pln||(l.pln=new Map()),c=v.plan.stops.at(-1).st,k=st*4096+c,o=M.get(k)||{li,st,c,p:0,t:0,z:0,w:0,n:0};o.w+=w+z*65;o.z+=z;o.n++;if(pl>o.p+.02||z&&pl>=o.p-.02&&!o.zt){o.p=pl;o.t=this.now;o.zt=z>0}M.set(k,o)};
 P.plneMiesta=function(li,n){const R=[];for(const l of this.linky)if(l.pln&&(li==null||l.i===li))R.push(...l.pln.values());return R.sort((a,b)=>b.w-a.w).slice(0,n)};
+// ---------- ohrozené odchody: vozidlo mešká tak, že na ďalší spoj nepríde včas
+P.nestihaju=function(){const T=this.now,R=new Map();for(const v of this.voz){const l=this.linky[v.li],p=v.p;if(!v.plan||v.st==='koniec'||v.st==='mimo'||v.st==='konecna'||p.docas||p.vyr||p.zrus||p.caka||l.pool||l.nahr||l.stiah||v.nahr||v.stiahni||v.otoc||v.presun||v.presNa)continue;const t=p.t[v.ti+1];if(!t||t.s>this.t1-240)continue;const d=max(0,v.mesk,v.blokOd?T-v.plan.stops[v.si].t:0),o=max(T,v.plan.stops.at(-1).t+d)+75;if(o-t.s<600)continue;let n=0;for(let i=v.ti+1;i<p.t.length;i++)if(p.t[i].s<=this.t1-240&&p.t[i].s+(o-t.s)*.8>this.t1)n++;if(!R.has(v.li))R.set(v.li,{li:v.li,V:[],n:0});const q=R.get(v.li);q.V.push({v,s:t.s,o,st:this.vz[t.z].st[0],n});q.n+=n}
+ for(const q of R.values())q.V.sort((a,b)=>b.n-a.n||a.s-b.s);return[...R.values()].sort((a,b)=>b.n-a.n||b.V.length-a.V.length)};
+P.hrozi=function(){const L=this.nestihaju();return{n:L.reduce((a,q)=>a+q.n,0),L}};
+// vozidlo v pohybe nejde cez vozovňu, presúva sa rovno z konečnej
+obal('presunCas',function(p,a){const e=a[0];return e&&e.poz?60+hyp(e.poz[0]-a[1],e.poz[1]-a[2])*1.35/8.5:p.apply(this,a)});
+P.kandidatiNa=function(p,n){const l=this.linky[p.li],R=[];if(l.pool||p.docas||p.zrus)return R;const st=this.voz.find(v=>v.p===p&&v.st!=='koniec'),i0=st?st.ti+1:0,T=this.now;
+ for(const v of this.voz){const q=this.linky[v.li];if(v.li===p.li||!v.plan||!['ide','zast','konecna'].includes(v.st)||q.m!==l.m||q.nahr||q.prio||q.pool||q.stiah||v.p.docas||v.p.vyr||v.stiahni||v.stoj||v.blokOd||v.nahr||v.vrat||v.doZal||v.presNa||v.presun||v.otoc||v.p.caka||v.ev.stav<35||this.hodi(p,v.ev))continue;
+  const tu=v.st==='konecna'&&v.si===0,w=D.stan[tu?v.plan.stops[0].st:v.plan.stops.at(-1).st],c=tu?T:max(T+60,v.plan.stops.at(-1).t+max(0,v.mesk));let x=null;for(let i=i0;i<p.t.length;i++){const t=p.t[i],a=D.stan[this.vz[t.z].st[0]],o=c+60+hyp(w[1]-a[1],w[2]-a[2])*1.35/8.5;if(t.s+240>=o&&t.s<=this.t1-240){x={s:max(t.s,o),st:this.vz[t.z].st[0],i};break}}if(!x)continue;
+  let ch=0;for(let i=v.ti+(tu?0:1);i<v.p.t.length;i++)if(v.p.t[i].s<=this.t1-240)ch++;const o=q.st.ct?q.st.lt/q.st.ct:.5;R.push({v,s:x.s,st:x.st,o,ch,sk:(x.s-T)/60+o*40+ch*3-(this.iv(v.li)<420?6:0)})}
+ const L=new Set();return R.sort((a,b)=>a.sk-b.sk||a.v.id-b.v.id).filter(r=>!L.has(r.v.li)&&L.add(r.v.li)).slice(0,n||3)};
+P.presunNa=function(p,v){if(!p||!v||v.st==='koniec')return'Vozidlo už nejazdí';if(p.caka)return'Na poradie už ide iné vozidlo';const k=this.kandidatiNa(p,99).find(k=>k.v===v)||(this.linky[v.li].i!==p.li&&!v.presNa&&this.kandidatiNa(p,99).some(k=>k.v.li===v.li)?{v}:null);if(!k)return'Toto vozidlo to už nestihne';v.presNa=p.i;v.presOd=k.s||0;v.stiahni=true;p.caka=v.id;this.vplyv(.2,'Vozidlo z inej linky','pn'+p.i);
+ this.zapis(this.meno(v)+(v.st==='konecna'&&v.si===0?' prechádza':' po dojazde prejde')+' na linku '+this.linky[p.li].n+', poradie '+p.c+'.','akcia',{voz:v.id});if(v.st==='konecna'&&v.si===0)this.doDepa(v);return true};
+obal('doDepa',function(p,a){const v=a[0],e=v.ev,na=v.presNa!=null?this.por[v.presNa]:null,dom=!na&&v.domov!=null?this.por[v.domov]:null,w=v.p;p.apply(this,a);const c=na||dom;v.presNa=null;v.domov=null;if(na)na.caka=0;if(!c)return;if(e.kde!=='zaloha'||c.zrus){if(na&&!na.zrus)this.zapis(e.c+' na linku '+this.linky[na.li].n+' nenastúpi, musí do servisu.','zle');return}
+ if(dom&&this.voz.some(x=>x.p===dom&&x.st!=='koniec'))return;const st=this.voz.find(x=>x.p===c&&x.st!=='koniec');if(na&&st&&st.nahr)return;e.poz=[v.x,v.y];const r=this.nasad(c,e,true,!!st);delete e.poz;if(r!==true){if(na)this.zapis(e.c+' linku '+this.linky[c.li].n+' už nestihol, ostáva v zálohe.','zle');return}
+ const n=this.voz.find(x=>x.ev===e&&x.p===c&&x.st!=='koniec');if(na&&n&&!w.docas)n.domov=w.i;this.zapis(e.c+(na?' prechádza na linku ':' sa vracia na svoju linku ')+this.linky[c.li].n+', odchod o '+hm(max(c.t[n.ti].s,n.until))+'.','dobre',{voz:n.id})});
+P.nechajNestihat=function(li){this.linky[li].ohNie=this.now+1200;return true};
 // ---------- bezbariérové spoje
 G.nizke=T=>!/^Tatra/.test(T.t);
 // najbližšie vozidlá linky na zastávke: [sekundy, vozidlo]
@@ -74,7 +91,7 @@ obal('dokonci',function(p,a){const u=a[0],r=u.riesi,o=r.v;
  return p.apply(this,a)});
 obal('udKrok',function(p,a){for(const u of this.ud){const r=u.riesi;if(!r||!u.prud||!r.v.prud||u.prud.st==='vyp'||this.now<r.pr)continue;r.cp=(r.cp||0)+1;r.kon++;for(const k in this.zdroje)for(const e of this.zdroje[k].v)if(e.u===u.id)e.do++;if(r.cp===300){this.vypniPrud(u,u.prud.U.length-1);this.vplyv(-.3,'Prúd musel vypnúť energetický dispečing');u.txt2='Posádka čakala pridlho, energetický dispečing vypol celú štvrť.'}}return p.apply(this,a)});
 obal('odvolaj',function(p,a){const u=a[0],o=u.riesi&&u.riesi.v;const r=p.apply(this,a);if(r===true&&o&&u.prud&&u.prud.st==='vyp'){this.obl=this.obl.filter(x=>!(x.pr&&x.id===u.id));u.prud.st='zap'}return r});
-obal('prevadzkaKrok',function(p,a){p.apply(this,a);const T=this.now;if(this.sem&&this.sem.length)this.sem=this.sem.filter(s=>T<s.do);this.slubKrok();this.mimKrok();if(T%60===0)this.zapchy()});
+obal('prevadzkaKrok',function(p,a){p.apply(this,a);const T=this.now;for(const p of this.por)if(p.caka&&!this.voz.some(v=>v.id===p.caka&&v.presNa===p.i&&v.st!=='koniec'))p.caka=0;if(this.sem&&this.sem.length)this.sem=this.sem.filter(s=>T<s.do);this.slubKrok();this.mimKrok();if(T%60===0)this.zapchy()});
 obal('autopilot',function(p,a){if(this.now%20===0)for(const u of this.ud)if(u.prud&&u.prud.st==='zap'&&u.riesi&&u.riesi.v.prud&&this.now>=u.riesi.pr-60)this.vypniPrud(u,u.prud.U.findIndex(q=>q.ok));return p.apply(this,a)});
 obal('radio',function(p,a){const v=a[0],b=v.blok>0?this.ud.find(u=>u.id===v.blok&&u.prav):null;return b?{t:'Stojím, ale odtiaľto nevidím, čo je vpredu. Treba to overiť.',u:b}:p.apply(this,a)});
 })(typeof window!=='undefined'?window:globalThis);
